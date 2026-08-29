@@ -260,20 +260,36 @@ export default function SecurityPage() {
 
       {/* CTA */}
       <section className="py-20 md:py-24 px-6 bg-foreground/[0.02] border-t border-foreground/5">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight">
-            Proteja sua empresa
+        <div className="max-w-3xl mx-auto text-center space-y-6">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            Proteja sua empresa com a Nortech Security
           </h2>
-          <p className="text-foreground/60 mb-8 max-w-lg mx-auto">
-            Entre em contato para uma análise inicial da sua infraestrutura.
+          <p className="text-foreground/60 max-w-lg mx-auto">
+            Entre em contato para uma análise inicial de segurança da sua infraestrutura ou conheça nossa central de conformidade.
           </p>
-          <Link
-            href="/contatos"
-            className="inline-flex items-center gap-2 px-8 py-3.5 bg-blue-600 text-white font-medium rounded-lg hover:opacity-90 transition-opacity text-sm"
-          >
-            Falar com especialista
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link
+              href="/contatos?solucao=security"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-blue-600 text-white font-medium rounded-lg hover:opacity-90 transition-opacity text-sm shadow-md"
+            >
+              Falar com especialista
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/trust-center"
+              className="inline-flex items-center gap-2 px-8 py-3.5 border border-foreground/20 rounded-lg font-medium text-sm hover:bg-foreground/5 transition-colors"
+            >
+              <ShieldCheck className="w-4 h-4 text-blue-500" />
+              Acessar Trust Center
+            </Link>
+          </div>
+
+          <div className="pt-4 border-t border-foreground/5 text-xs text-foreground/50">
+            Saiba mais sobre nossa{" "}
+            <Link href="/politica-de-privacidade" className="text-blue-600 dark:text-blue-400 font-semibold hover:underline">
+              Política de Privacidade & Conformidade LGPD (Lei nº 13.709/2018)
+            </Link>
+          </div>
         </div>
       </section>
     </div>

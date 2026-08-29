@@ -15,7 +15,6 @@ import {
   PhoneCall,
   CheckCircle2,
   RotateCcw,
-  Crown,
   Bot,
   Award
 } from "lucide-react";
@@ -45,7 +44,7 @@ const INITIAL_OPTIONS: OptionItem[] = [
     icon: Sparkles,
     title: "Diagnóstico de Arquitetura & Projetos",
     subtitle: "Mapeie os ecossistemas necessários para sua solução",
-    badge: "Recomendado Gold"
+    badge: "Recomendado"
   },
   {
     id: "consultor",
@@ -76,7 +75,7 @@ const CHALLENGE_OPTIONS: OptionItem[] = [
     icon: Cpu,
     title: "Implementar Agentes de IA & Automação",
     subtitle: "Modelos conversacionais privados, RAG e fluxos preditivos",
-    badge: "IA Gold"
+    badge: "IA"
   },
   {
     id: "Network",
@@ -128,7 +127,7 @@ export default function GoldChatWidget() {
   const renderBold = (text: string) =>
     escapeHtml(text).replace(
       /\*\*(.*?)\*\*/g,
-      '<strong class="text-amber-400 font-bold">$1</strong>'
+      '<strong class="text-cyan font-bold">$1</strong>'
     );
 
   const addMessage = (from: "gold" | "user", text?: string, component?: React.ReactNode) => {
@@ -161,7 +160,7 @@ export default function GoldChatWidget() {
     await new Promise((r) => setTimeout(r, 600));
     setIsTyping(false);
 
-    addMessage("gold", "Olá! Sou o **Consultor Virtual Gold** da **Nortech Inovação**.");
+    addMessage("gold", "Olá! Sou o **Consultor Virtual** da **Nortech Inovação**.");
     await new Promise((r) => setTimeout(r, 400));
 
     addMessage(
@@ -249,7 +248,7 @@ export default function GoldChatWidget() {
 
       setIsTyping(true);
       await new Promise((r) => setTimeout(r, 1000));
-      addMessage("gold", "Analisando requisitos com a matriz de ecossistemas Nortech Gold...");
+      addMessage("gold", "Analisando requisitos com a matriz de ecossistemas Nortech...");
 
       await new Promise((r) => setTimeout(r, 1200));
       setIsTyping(false);
@@ -298,17 +297,17 @@ export default function GoldChatWidget() {
         <motion.div
           initial={{ scale: 0.95, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="mt-2 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/30 p-5 space-y-4 shadow-[0_10px_30px_rgba(0,0,0,0.5),0_0_20px_rgba(245,158,11,0.1)] relative overflow-hidden text-xs text-white"
+          className="mt-2 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-cyan/30 p-5 space-y-4 shadow-[0_10px_30px_rgba(0,0,0,0.5),0_0_20px_rgba(0,219,255,0.1)] relative overflow-hidden text-xs text-white"
         >
-          <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-cyan/5 rounded-full blur-2xl pointer-events-none" />
 
-          <div className="flex items-center justify-between border-b border-amber-500/20 pb-3">
-            <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-              <Crown className="w-3 h-3 text-amber-400" />
+          <div className="flex items-center justify-between border-b border-cyan/20 pb-3">
+            <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan/10 text-cyan border border-cyan/30 flex items-center gap-1">
+              <Sparkles className="w-3 h-3 text-cyan" />
               {tag}
             </span>
-            <span className="text-[10px] text-amber-400/80 font-bold uppercase tracking-wider flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+            <span className="text-[10px] text-cyan/80 font-bold uppercase tracking-wider flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan animate-pulse" />
               Protocolo Ativo
             </span>
           </div>
@@ -316,7 +315,7 @@ export default function GoldChatWidget() {
           <div className="space-y-1">
             <h4 className="text-white font-bold text-sm leading-snug">{title}</h4>
             <p className="text-slate-400 text-xs">
-              Recomendado para: <strong className="text-amber-300 font-semibold">{name}</strong>
+              Recomendado para: <strong className="text-cyan font-semibold">{name}</strong>
             </p>
           </div>
 
@@ -328,9 +327,9 @@ export default function GoldChatWidget() {
               {ecosystems.map((eco) => (
                 <span
                   key={eco}
-                  className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-amber-500/20 text-[10px] font-semibold text-slate-200 flex items-center gap-1.5"
+                  className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-cyan/20 text-[10px] font-semibold text-slate-200 flex items-center gap-1.5"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan" />
                   {eco}
                 </span>
               ))}
@@ -340,7 +339,7 @@ export default function GoldChatWidget() {
           <button
             onClick={() => (window.location.href = `/contatos?solucao=${encodeURIComponent(focus.toLowerCase())}`)}
             type="button"
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(245,158,11,0.35)] cursor-pointer group"
+            className="w-full py-3 rounded-xl bg-cyan hover:bg-cyan/90 text-black font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,219,255,0.3)] cursor-pointer group"
           >
             <span>Falar com Engenheiro do Projeto</span>
             <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -378,12 +377,12 @@ export default function GoldChatWidget() {
             initial={{ opacity: 0, y: 10, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="absolute bottom-20 right-0 bg-slate-900/90 backdrop-blur-md border border-amber-500/30 text-white text-[11px] font-bold px-4 py-2 rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.5)] whitespace-nowrap flex items-center gap-2 mb-2"
+            className="absolute bottom-20 right-0 bg-slate-900/90 backdrop-blur-md border border-cyan/30 text-white text-[11px] font-bold px-4 py-2 rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.5)] whitespace-nowrap flex items-center gap-2 mb-2"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
             <span className="w-2 h-2 rounded-full bg-emerald-500 absolute" />
             <span className="ml-1 text-slate-200">
-              Fale com o <strong className="text-amber-400">Nortech Gold AI</strong>
+              Fale com a <strong className="text-cyan">Nortech AI</strong>
             </span>
           </motion.div>
         )}
@@ -395,16 +394,16 @@ export default function GoldChatWidget() {
           whileTap={{ scale: 0.95 }}
           onClick={() => setOpen(true)}
           type="button"
-          aria-label="Abrir assistente virtual Nortech Gold"
+          aria-label="Abrir assistente virtual Nortech"
           className="relative group p-1 rounded-full cursor-pointer"
         >
           {/* Pulsing Outer Ring */}
-          <span className="absolute inset-0 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 animate-pulse blur-sm opacity-70 group-hover:opacity-100 transition-opacity" />
+          <span className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500 via-blue-400 to-cyan-600 animate-pulse blur-sm opacity-70 group-hover:opacity-100 transition-opacity" />
           
-          <div className="relative w-16 h-16 rounded-full border-2 border-amber-400/80 shadow-[0_0_25px_rgba(245,158,11,0.5)] overflow-hidden bg-slate-950 flex items-center justify-center">
+          <div className="relative w-16 h-16 rounded-full border-2 border-cyan/80 shadow-[0_0_25px_rgba(0,219,255,0.5)] overflow-hidden bg-slate-950 flex items-center justify-center">
             <NextImage
               src="/gold.jpg"
-              alt="Nortech Gold AI"
+              alt="Nortech AI Assistant"
               width={64}
               height={64}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
@@ -418,16 +417,16 @@ export default function GoldChatWidget() {
           initial={{ opacity: 0, y: 30, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
-          className="w-[calc(100vw-32px)] sm:w-[430px] h-[610px] bg-slate-950/95 backdrop-blur-2xl rounded-3xl border border-amber-500/30 shadow-[0_25px_70px_rgba(0,0,0,0.85),0_0_30px_rgba(245,158,11,0.15)] flex flex-col overflow-hidden relative"
+          className="w-[calc(100vw-32px)] sm:w-[430px] h-[610px] bg-slate-950/95 backdrop-blur-2xl rounded-3xl border border-cyan/30 shadow-[0_25px_70px_rgba(0,0,0,0.85),0_0_30px_rgba(0,219,255,0.15)] flex flex-col overflow-hidden relative"
         >
           {/* Header */}
-          <div className="p-4 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-b border-amber-500/20 flex items-center justify-between relative shadow-md">
+          <div className="p-4 bg-slate-900 border-b border-cyan/20 flex items-center justify-between relative shadow-md">
             <div className="flex items-center gap-3">
-              {/* Gold Image Avatar */}
-              <div className="relative w-11 h-11 rounded-full ring-2 ring-amber-400/70 shadow-[0_0_15px_rgba(245,158,11,0.35)] overflow-hidden shrink-0 bg-slate-900">
+              {/* Image Avatar */}
+              <div className="relative w-11 h-11 rounded-full ring-2 ring-cyan/70 shadow-[0_0_15px_rgba(0,219,255,0.35)] overflow-hidden shrink-0 bg-slate-900">
                 <NextImage
                   src="/gold.jpg"
-                  alt="Nortech Gold AI Avatar"
+                  alt="Nortech AI Avatar"
                   width={44}
                   height={44}
                   className="w-full h-full object-cover"
@@ -438,12 +437,12 @@ export default function GoldChatWidget() {
               <div>
                 <div className="flex items-center gap-1.5">
                   <h3 className="text-white font-extrabold text-sm tracking-tight">Nortech AI</h3>
-                  <span className="bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-0.5">
-                    <Crown className="w-2.5 h-2.5" />
-                    GOLD
+                  <span className="bg-cyan/10 border border-cyan/30 text-cyan text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-0.5">
+                    <Sparkles className="w-2.5 h-2.5" />
+                    ONLINE
                   </span>
                 </div>
-                <p className="text-[10px] text-amber-400/80 font-semibold tracking-wider uppercase mt-0.5 flex items-center gap-1">
+                <p className="text-[10px] text-cyan/80 font-semibold tracking-wider uppercase mt-0.5 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Consultoria & Diagnóstico Live
                 </p>
@@ -454,7 +453,7 @@ export default function GoldChatWidget() {
               <button
                 onClick={restartChat}
                 type="button"
-                className="p-2 rounded-xl text-slate-400 hover:text-amber-300 hover:bg-amber-500/10 transition-colors cursor-pointer"
+                className="p-2 rounded-xl text-slate-400 hover:text-cyan hover:bg-cyan/10 transition-colors cursor-pointer"
                 title="Reiniciar conversa"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -481,10 +480,10 @@ export default function GoldChatWidget() {
               >
                 {/* AI Avatar inside message thread */}
                 {msg.from === "gold" && (
-                  <div className="w-7 h-7 rounded-full ring-1 ring-amber-400/60 shadow-sm overflow-hidden shrink-0 mt-1 bg-slate-900">
+                  <div className="w-7 h-7 rounded-full ring-1 ring-cyan/60 shadow-sm overflow-hidden shrink-0 mt-1 bg-slate-900">
                     <NextImage
                       src="/gold.jpg"
-                      alt="Gold AI Avatar"
+                      alt="Nortech AI Avatar"
                       width={28}
                       height={28}
                       className="w-full h-full object-cover"
@@ -497,8 +496,8 @@ export default function GoldChatWidget() {
                     <div
                       className={`p-3.5 rounded-2xl leading-relaxed text-xs ${
                         msg.from === "gold"
-                          ? "bg-slate-900/90 text-slate-200 border border-amber-500/20 shadow-md rounded-tl-xs"
-                          : "bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 text-slate-950 font-bold rounded-tr-xs shadow-md shadow-amber-500/20"
+                          ? "bg-slate-900/90 text-slate-200 border border-cyan/20 shadow-md rounded-tl-xs"
+                          : "bg-cyan text-slate-950 font-bold rounded-tr-xs shadow-md shadow-cyan/20"
                       }`}
                     >
                       <p
@@ -519,19 +518,19 @@ export default function GoldChatWidget() {
 
             {isTyping && (
               <div className="flex justify-start items-center gap-2.5">
-                <div className="w-7 h-7 rounded-full ring-1 ring-amber-400/60 shadow-sm overflow-hidden shrink-0 bg-slate-900">
+                <div className="w-7 h-7 rounded-full ring-1 ring-cyan/60 shadow-sm overflow-hidden shrink-0 bg-slate-900">
                   <NextImage
                     src="/gold.jpg"
-                    alt="Gold AI Avatar"
+                    alt="Nortech AI Avatar"
                     width={28}
                     height={28}
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="bg-slate-900/90 border border-amber-500/20 rounded-2xl rounded-tl-xs px-4 py-3 flex gap-1.5 items-center shadow-md">
-                  <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+                <div className="bg-slate-900/90 border border-cyan/20 rounded-2xl rounded-tl-xs px-4 py-3 flex gap-1.5 items-center shadow-md">
+                  <div className="w-1.5 h-1.5 bg-cyan rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
+                  <div className="w-1.5 h-1.5 bg-cyan rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
+                  <div className="w-1.5 h-1.5 bg-cyan rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
                 </div>
               </div>
             )}
@@ -540,13 +539,13 @@ export default function GoldChatWidget() {
           </div>
 
           {/* Quick Action Badges */}
-          <div className="px-3 py-1.5 bg-slate-950 border-t border-amber-500/10 flex items-center gap-1.5 overflow-x-auto custom-scrollbar text-[10px]">
+          <div className="px-3 py-1.5 bg-slate-950 border-t border-cyan/10 flex items-center gap-1.5 overflow-x-auto custom-scrollbar text-[10px]">
             <button
               onClick={() => handleInitialChoice("diagnostic")}
               type="button"
-              className="px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 font-semibold whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 rounded-full bg-cyan/10 hover:bg-cyan/20 border border-cyan/30 text-cyan font-semibold whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer"
             >
-              <Sparkles className="w-3 h-3 text-amber-400" />
+              <Sparkles className="w-3 h-3 text-cyan" />
               <span>Diagnóstico</span>
             </button>
             <button
@@ -568,11 +567,11 @@ export default function GoldChatWidget() {
           </div>
 
           {/* Input Bar */}
-          <div className="p-3 bg-slate-950 border-t border-amber-500/20">
-            <div className="flex items-center gap-2 bg-slate-900/90 rounded-2xl border border-amber-500/20 p-1.5 focus-within:border-amber-400/60 focus-within:ring-2 focus-within:ring-amber-400/20 transition-all shadow-inner">
+          <div className="p-3 bg-slate-950 border-t border-cyan/20">
+            <div className="flex items-center gap-2 bg-slate-900/90 rounded-2xl border border-cyan/20 p-1.5 focus-within:border-cyan/60 focus-within:ring-2 focus-within:ring-cyan/20 transition-all shadow-inner">
               <input
                 type="text"
-                placeholder="Escreva sua mensagem para o Gold AI..."
+                placeholder="Escreva sua mensagem para a Nortech AI..."
                 className="flex-1 bg-transparent text-white text-xs px-3 focus:outline-none placeholder:text-slate-500"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -585,7 +584,7 @@ export default function GoldChatWidget() {
                 aria-label="Enviar mensagem"
                 className={`p-2.5 rounded-xl transition-all cursor-pointer ${
                   input.trim()
-                    ? "bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 text-slate-950 hover:from-amber-400 hover:to-yellow-300 font-bold shadow-[0_0_15px_rgba(245,158,11,0.4)]"
+                    ? "bg-cyan text-black hover:bg-cyan/90 font-bold shadow-[0_0_15px_rgba(0,219,255,0.4)]"
                     : "bg-slate-800 text-slate-600 cursor-not-allowed"
                 }`}
               >
@@ -619,19 +618,19 @@ function OptionButton({
       whileHover={{ scale: 1.01, x: 4 }}
       whileTap={{ scale: 0.98 }}
       type="button"
-      className="w-full text-left p-3.5 rounded-xl bg-slate-900/80 border border-slate-800/80 hover:border-amber-400/50 hover:bg-amber-950/30 hover:shadow-[0_0_20px_rgba(245,158,11,0.15)] transition-all duration-300 flex items-center justify-between gap-3 group cursor-pointer backdrop-blur-sm"
+      className="w-full text-left p-3.5 rounded-xl bg-slate-900/80 border border-slate-800/80 hover:border-cyan/50 hover:bg-cyan-950/30 hover:shadow-[0_0_20px_rgba(0,219,255,0.15)] transition-all duration-300 flex items-center justify-between gap-3 group cursor-pointer backdrop-blur-sm"
     >
       <div className="flex items-center gap-3">
         {Icon && (
-          <div className="w-9 h-9 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0 group-hover:bg-amber-400 group-hover:text-slate-950 group-hover:shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all duration-300">
+          <div className="w-9 h-9 rounded-xl bg-cyan/10 border border-cyan/30 flex items-center justify-center text-cyan shrink-0 group-hover:bg-cyan group-hover:text-slate-950 group-hover:shadow-[0_0_15px_rgba(0,219,255,0.4)] transition-all duration-300">
             <Icon className="w-4 h-4" />
           </div>
         )}
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">{title}</span>
+            <span className="text-xs font-bold text-white group-hover:text-cyan transition-colors">{title}</span>
             {badge && (
-              <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30">
+              <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-cyan/10 text-cyan border border-cyan/30">
                 {badge}
               </span>
             )}
@@ -640,8 +639,7 @@ function OptionButton({
         </div>
       </div>
 
-      <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-amber-400 shrink-0 transition-colors group-hover:translate-x-1" />
+      <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-cyan shrink-0 transition-colors group-hover:translate-x-1" />
     </motion.button>
   );
 }
-
