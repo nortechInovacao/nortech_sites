@@ -2,60 +2,32 @@
 
 import { motion } from "framer-motion";
 import { Building2, Rocket, Briefcase, UserCheck, Landmark } from "lucide-react";
-
-const AUDIENCES = [
-  {
-    icon: Building2,
-    title: "Empresas",
-    badge: "Corporativo",
-    description: "Sistemas integrados, automação de processos, infraestrutura resiliente, gestão de dados, inteligência artificial e segurança cibernética."
-  },
-  {
-    icon: Rocket,
-    title: "Startups",
-    badge: "Inovação & Escala",
-    description: "Desenvolvimento rápido de MVPs, arquitetura de produtos digitais escaláveis, UX/UI focado em conversão e suporte ao crescimento."
-  },
-  {
-    icon: Briefcase,
-    title: "Empreendedores",
-    badge: "Novas Ideias",
-    description: "Validação de ideias, construção de protótipos funcionais, ferramentas de gestão sob medida e consultoria tecnológica."
-  },
-  {
-    icon: UserCheck,
-    title: "Profissionais e Autônomos",
-    badge: "Soluções Diretas",
-    description: "Portais web de alta performance, sistemas de atendimento, automação de rotinas e soluções digitais personalizadas."
-  },
-  {
-    icon: Landmark,
-    title: "Organizações",
-    badge: "Setor Público e Terceiro Setor",
-    description: "Tecnologia para impacto social, acessibilidade digital WCAG, infraestrutura de dados abertos e projetos de inovação urbana."
-  }
-];
+import { useTranslation } from "@/lib/i18n";
 
 export default function TargetAudience() {
+  const { t } = useTranslation();
+
+  const icons = [Building2, Rocket, Briefcase, UserCheck, Landmark];
+
   return (
     <section id="para-quem" className="py-20 bg-slate-900/60 text-white border-b border-slate-800/80">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
-          <p className="text-xs font-bold text-cyan uppercase tracking-widest">Atuação Multissetorial</p>
+          <p className="text-xs font-bold text-cyan uppercase tracking-widest">{t.audience.badge}</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Tecnologia para diferentes momentos e necessidades.
+            {t.audience.title}
           </h2>
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Estruturamos equipes e soluções alinhadas com a maturidade e a escala de cada operação.
+            {t.audience.subtitle}
           </p>
         </div>
 
         {/* Editorial Layout Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {AUDIENCES.map((item, idx) => {
-            const Icon = item.icon;
+          {t.audience.items.map((item, idx) => {
+            const Icon = icons[idx % icons.length];
             return (
               <motion.div
                 key={item.title}

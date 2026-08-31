@@ -14,9 +14,14 @@ import {
   Zap,
   RotateCcw,
   Navigation2,
+  Volume2,
+  VolumeX,
+  SunMedium,
+  Focus,
 } from "lucide-react";
 import Image from "next/image";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { useTranslation, LanguageCode } from "@/lib/i18n";
 
 interface AccessibilityItem {
   icon: React.ReactNode;
@@ -31,21 +36,544 @@ interface AccessibilityCategory {
   items: AccessibilityItem[];
 }
 
+// Translations map for the Accessibility Menu interface
+const ACC_TRANSLATIONS: Record<string, {
+  menuTitle: string;
+  menuSubtitle: string;
+  sosActive: string;
+  catVision: string;
+  catFilters: string;
+  catAI: string;
+  increaseText: string;
+  decreaseText: string;
+  dyslexiaFont: string;
+  highContrast: string;
+  invertColors: string;
+  grayscale: string;
+  readingGuide: string;
+  highlightLinks: string;
+  colorBlind: string;
+  resetAll: string;
+  narrativeOn: string;
+  narrativeOff: string;
+  zoomFocus: string;
+  sosAlert: string;
+  hoverNote: string;
+  closeMenu: string;
+  accessibilityLabel: string;
+}> = {
+  'pt-BR': {
+    menuTitle: "Acessibilidade",
+    menuSubtitle: "Tecnologia de Inclusão IA",
+    sosActive: "🚨 MODO ALERTA ATIVO",
+    catVision: "Visão & Tipografia",
+    catFilters: "Filtros & Navegação",
+    catAI: "IA & Funções Avançadas",
+    increaseText: "Aumentar Texto",
+    decreaseText: "Reduzir Texto",
+    dyslexiaFont: "Modo Disléxico",
+    highContrast: "Alto Contraste",
+    invertColors: "Inverter Cores",
+    grayscale: "Escala Cinza",
+    readingGuide: "Guia Leitura",
+    highlightLinks: "Destacar Links",
+    colorBlind: "Deuteranopia",
+    resetAll: "Resetar Tudo",
+    narrativeOn: "IA Narrativa",
+    narrativeOff: "Parar Voz IA",
+    zoomFocus: "Zoom Focus",
+    sosAlert: "ALERTA SOS",
+    hoverNote: "Passe o mouse ou toque",
+    closeMenu: "Fechar menu",
+    accessibilityLabel: "Menu de Acessibilidade Nortech"
+  },
+  'en-US': {
+    menuTitle: "Accessibility",
+    menuSubtitle: "AI Inclusion Technology",
+    sosActive: "🚨 SOS ALERT ACTIVE",
+    catVision: "Vision & Typography",
+    catFilters: "Filters & Navigation",
+    catAI: "AI & Smart Tools",
+    increaseText: "Increase Text",
+    decreaseText: "Decrease Text",
+    dyslexiaFont: "Dyslexia Mode",
+    highContrast: "High Contrast",
+    invertColors: "Invert Colors",
+    grayscale: "Grayscale",
+    readingGuide: "Reading Guide",
+    highlightLinks: "Highlight Links",
+    colorBlind: "Deuteranopia",
+    resetAll: "Reset All",
+    narrativeOn: "AI Voice Reader",
+    narrativeOff: "Stop AI Voice",
+    zoomFocus: "Zoom Magnifier",
+    sosAlert: "SOS ALERT",
+    hoverNote: "Hover or tap to open",
+    closeMenu: "Close menu",
+    accessibilityLabel: "Nortech Accessibility Menu"
+  },
+  'es': {
+    menuTitle: "Accesibilidad",
+    menuSubtitle: "Tecnología de Inclusión IA",
+    sosActive: "🚨 ALERTA SOS ACTIVA",
+    catVision: "Visión y Tipografía",
+    catFilters: "Filtros y Navegación",
+    catAI: "IA y Herramientas",
+    increaseText: "Aumentar Texto",
+    decreaseText: "Reducir Texto",
+    dyslexiaFont: "Modo Disléxico",
+    highContrast: "Alto Contraste",
+    invertColors: "Invertir Colores",
+    grayscale: "Escala de Grises",
+    readingGuide: "Guía de Lectura",
+    highlightLinks: "Resaltar Enlaces",
+    colorBlind: "Deuteranopía",
+    resetAll: "Restablecer Todo",
+    narrativeOn: "Lector IA",
+    narrativeOff: "Detener Voz IA",
+    zoomFocus: "Lupa de Aumento",
+    sosAlert: "ALERTA SOS",
+    hoverNote: "Pase el ratón o toque",
+    closeMenu: "Cerrar menú",
+    accessibilityLabel: "Menú de Accesibilidad Nortech"
+  },
+  'es-LA': {
+    menuTitle: "Accesibilidad",
+    menuSubtitle: "Tecnología de Inclusión IA",
+    sosActive: "🚨 ALERTA SOS ACTIVA",
+    catVision: "Visión y Tipografía",
+    catFilters: "Filtros y Navegación",
+    catAI: "IA y Herramientas",
+    increaseText: "Aumentar Texto",
+    decreaseText: "Reducir Texto",
+    dyslexiaFont: "Modo Disléxico",
+    highContrast: "Alto Contraste",
+    invertColors: "Invertir Colores",
+    grayscale: "Escala de Grises",
+    readingGuide: "Guía de Lectura",
+    highlightLinks: "Resaltar Enlaces",
+    colorBlind: "Deuteranopía",
+    resetAll: "Restablecer Todo",
+    narrativeOn: "Lector IA",
+    narrativeOff: "Detener Voz IA",
+    zoomFocus: "Lupa de Aumento",
+    sosAlert: "ALERTA SOS",
+    hoverNote: "Pase el cursor o toque",
+    closeMenu: "Cerrar menú",
+    accessibilityLabel: "Menú de Accesibilidad Nortech (Latinoamérica)"
+  },
+  'uk': {
+    menuTitle: "Доступність",
+    menuSubtitle: "Технологія Інклюзії ШІ",
+    sosActive: "🚨 ТРИВОГА SOS АКТИВНА",
+    catVision: "Зір та Типографіка",
+    catFilters: "Фільтри та Навігація",
+    catAI: "ШІ та Розумні Інструменти",
+    increaseText: "Збільшити текст",
+    decreaseText: "Зменшити текст",
+    dyslexiaFont: "Режим для Дислексиків",
+    highContrast: "Високий Контраст",
+    invertColors: "Інверсія Кольорів",
+    grayscale: "Відтінки Сірого",
+    readingGuide: "Лінійка Читання",
+    highlightLinks: "Підсвітити Посилання",
+    colorBlind: "Дейтеранопія",
+    resetAll: "Скинути Все",
+    narrativeOn: "ШІ Озвучення",
+    narrativeOff: "Зупинити ШІ",
+    zoomFocus: "Екранна Лупа",
+    sosAlert: "СИГНАЛ SOS",
+    hoverNote: "Проведіть або натисніть",
+    closeMenu: "Закрити меню",
+    accessibilityLabel: "Меню Доступності Nortech"
+  },
+  'ru': {
+    menuTitle: "Доступность",
+    menuSubtitle: "Технология Инклюзии ИИ",
+    sosActive: "🚨 ТРЕВОГА SOS АКТИВНА",
+    catVision: "Зрение и Типографика",
+    catFilters: "Фильтры и Навигация",
+    catAI: "ИИ и Инструменты",
+    increaseText: "Увеличить текст",
+    decreaseText: "Уменьшить текст",
+    dyslexiaFont: "Режим для Дислексиков",
+    highContrast: "Высокий Контраст",
+    invertColors: "Инверсия Цветов",
+    grayscale: "Оттенки Серого",
+    readingGuide: "Линейка Чтения",
+    highlightLinks: "Подсветить Ссылки",
+    colorBlind: "Дейтеранопия",
+    resetAll: "Сбросить Все",
+    narrativeOn: "ИИ Озвучка",
+    narrativeOff: "Остановить ИИ",
+    zoomFocus: "Экранная Лупа",
+    sosAlert: "СИГНАЛ SOS",
+    hoverNote: "Наведите или нажмите",
+    closeMenu: "Закрыть меню",
+    accessibilityLabel: "Меню Доступности Nortech"
+  },
+  'fr': {
+    menuTitle: "Accessibilité",
+    menuSubtitle: "Technologie d'Inclusion IA",
+    sosActive: "🚨 ALERTE SOS ACTIVE",
+    catVision: "Vision et Typographie",
+    catFilters: "Filtres et Navigation",
+    catAI: "IA et Outils Intelligents",
+    increaseText: "Agrandir le Texte",
+    decreaseText: "Réduire le Texte",
+    dyslexiaFont: "Mode Dyslexique",
+    highContrast: "Haut Constraste",
+    invertColors: "Inverser les Couleurs",
+    grayscale: "Niveaux de Gris",
+    readingGuide: "Guide de Lecture",
+    highlightLinks: "Surligner les Liens",
+    colorBlind: "Deutéranopie",
+    resetAll: "Tout Réinitialiser",
+    narrativeOn: "Lecteur IA",
+    narrativeOff: "Arrêter la Voix IA",
+    zoomFocus: "Loupe Focus",
+    sosAlert: "ALERTE SOS",
+    hoverNote: "Survolez ou appuyez",
+    closeMenu: "Fermer el menu",
+    accessibilityLabel: "Menu d'Accessibilité Nortech"
+  },
+  'de': {
+    menuTitle: "Barrierefreiheit",
+    menuSubtitle: "KI-Inklusionstechnologie",
+    sosActive: "🚨 SOS-ALARM AKTIV",
+    catVision: "Sehen & Typografie",
+    catFilters: "Filter & Navigation",
+    catAI: "KI & Smart Tools",
+    increaseText: "Text Vergrößern",
+    decreaseText: "Text Verkleinern",
+    dyslexiaFont: "Legasthenie-Modus",
+    highContrast: "Hoher Kontrast",
+    invertColors: "Farben Umkehren",
+    grayscale: "Graustufen",
+    readingGuide: "Lesehilfe",
+    highlightLinks: "Links Hervorheben",
+    colorBlind: "Deuteranopie",
+    resetAll: "Alles Zurücksetzen",
+    narrativeOn: "KI-Sprachleser",
+    narrativeOff: "KI-Stimme Stoppen",
+    zoomFocus: "Fokus-Lupe",
+    sosAlert: "SOS-ALARM",
+    hoverNote: "Berühren oder fahren",
+    closeMenu: "Menü schließen",
+    accessibilityLabel: "Nortech Barrierefreiheitsmenü"
+  },
+  'ro': {
+    menuTitle: "Accesibilitate",
+    menuSubtitle: "Tehnologie de Incluziune AI",
+    sosActive: "🚨 MOD ALERTĂ ACTIV",
+    catVision: "Viziune & Tipografie",
+    catFilters: "Filtre & Navigație",
+    catAI: "AI & Instrumente Inteligente",
+    increaseText: "Mărește Textul",
+    decreaseText: "Micșorează Textul",
+    dyslexiaFont: "Mod Dislexic",
+    highContrast: "Contrast Ridicat",
+    invertColors: "Inversează Culorile",
+    grayscale: "Scară de Gri",
+    readingGuide: "Ghid de Lectură",
+    highlightLinks: "Evidențiază Linkurile",
+    colorBlind: "Deuteranopie",
+    resetAll: "Resetează Tot",
+    narrativeOn: "Narațiune AI",
+    narrativeOff: "Oprește Vocea AI",
+    zoomFocus: "Lupă Mărire",
+    sosAlert: "ALERTĂ SOS",
+    hoverNote: "Treceți cu cursorul",
+    closeMenu: "Închide meniul",
+    accessibilityLabel: "Meniu de Accesibilitate Nortech"
+  },
+  'pt-CV': {
+    menuTitle: "Akesibilidadi",
+    menuSubtitle: "Teknolojia di Inkluzon IA",
+    sosActive: "🚨 MODO ALERTA ATIVU",
+    catVision: "Vizon & Tipografia",
+    catFilters: "Filtrus & Navegason",
+    catAI: "IA & Ferramentas Intelijenti",
+    increaseText: "Aumenta Testu",
+    decreaseText: "Diminui Testu",
+    dyslexiaFont: "Modo Disléxiku",
+    highContrast: "Altu Kontrasti",
+    invertColors: "Inverte Kores",
+    grayscale: "Eskala Sinza",
+    readingGuide: "Guia di Leitura",
+    highlightLinks: "Destaka Links",
+    colorBlind: "Deuteranopia",
+    resetAll: "Reseta Tudu",
+    narrativeOn: "IA Narativa",
+    narrativeOff: "Para Voz IA",
+    zoomFocus: "Zoom Lupa",
+    sosAlert: "ALERTA SOS",
+    hoverNote: "Pasa kursor ô toka",
+    closeMenu: "Fetxa menu",
+    accessibilityLabel: "Menu di Akesibilidadi Nortech"
+  },
+  'fil': {
+    menuTitle: "Accessibilidad",
+    menuSubtitle: "Teknolohiya ng Inklusyon ng AI",
+    sosActive: "🚨 SOS ALERT AKTIBO",
+    catVision: "Paningin at Tipograpiya",
+    catFilters: "Mga Filter at Nabigasyon",
+    catAI: "AI at Smart Tools",
+    increaseText: "Lakihan ang Teksto",
+    decreaseText: "Maliitin ang Teksto",
+    dyslexiaFont: "Dyslexia Mode",
+    highContrast: "Mataas na Kontras",
+    invertColors: "I-invert ang Kulay",
+    grayscale: "Grayscale",
+    readingGuide: "Gabay sa Pagbasa",
+    highlightLinks: "I-highlight ang Links",
+    colorBlind: "Deuteranopia",
+    resetAll: "I-reset Lahat",
+    narrativeOn: "AI Tagapagsalita",
+    narrativeOff: "Iparada ang AI Voice",
+    zoomFocus: "Zoom Magnifier",
+    sosAlert: "SOS ALERT",
+    hoverNote: "I-hover o i-tap",
+    closeMenu: "Isara ang menu",
+    accessibilityLabel: "Menu ng Accessibility Nortech"
+  },
+  'th': {
+    menuTitle: "การเข้าถึง",
+    menuSubtitle: "เทคโนโลยีเพื่อความเท่าเทียมด้วย AI",
+    sosActive: "🚨 โหมดแจ้งเตือน SOS ทำงาน",
+    catVision: "การมองเห็นและตัวอักษร",
+    catFilters: "ตัวกรองและการนำทาง",
+    catAI: "AI และเครื่องมืออัจฉริยะ",
+    increaseText: "ขยายขนาดข้อความ",
+    decreaseText: "ลดขนาดข้อความ",
+    dyslexiaFont: "โหมดอ่านสำหรับอ่านลำบาก",
+    highContrast: "ความคมชัดสูง",
+    invertColors: "สลับสี",
+    grayscale: "โหมดสีเทา",
+    readingGuide: "เส้นช่วยอ่าน",
+    highlightLinks: "เน้นลิงก์และปุ่ม",
+    colorBlind: "ตาบอดสี (Deuteranopia)",
+    resetAll: "รีเซ็ตทั้งหมด",
+    narrativeOn: "เสียงอ่าน AI",
+    narrativeOff: "หยุดเสียง AI",
+    zoomFocus: "แว่นขยาย",
+    sosAlert: "แจ้งเตือน SOS",
+    hoverNote: "วางเมาส์หรือแตะเพื่อเปิด",
+    closeMenu: "ปิดเมนู",
+    accessibilityLabel: "เมนูการเข้าถึง Nortech"
+  },
+  'hr': {
+    menuTitle: "Pristupačnost",
+    menuSubtitle: "Tehnologija AI Uključivosti",
+    sosActive: "🚨 SOS UPOZORENJE AKTIVNO",
+    catVision: "Vid i Tipografija",
+    catFilters: "Filtri i Navigacija",
+    catAI: "AI i Pametni Alati",
+    increaseText: "Povećaj Tekst",
+    decreaseText: "Smanji Tekst",
+    dyslexiaFont: "Način za Disleksiju",
+    highContrast: "Visoki Kontrast",
+    invertColors: "Invertiraj Boje",
+    grayscale: "Sive Tonovi",
+    readingGuide: "Vodič za Čitanje",
+    highlightLinks: "Istakni Veze",
+    colorBlind: "Deuteranopija",
+    resetAll: "Poništi Sve",
+    narrativeOn: "AI Čitač Glasa",
+    narrativeOff: "Zaustavi AI Glas",
+    zoomFocus: "Povećalo Focus",
+    sosAlert: "SOS UPOZORENJE",
+    hoverNote: "Prijeđite mišem ili dodirnite",
+    closeMenu: "Zatvori izbornik",
+    accessibilityLabel: "Izbornik Pristupačnosti Nortech"
+  },
+  'bs': {
+    menuTitle: "Pristupačnost",
+    menuSubtitle: "Tehnologija AI Uključivosti",
+    sosActive: "🚨 SOS UPOZORENJE AKTIVNO",
+    catVision: "Vid i Tipografija",
+    catFilters: "Filteri i Navigacija",
+    catAI: "AI i Pametni Alati",
+    increaseText: "Povećaj Tekst",
+    decreaseText: "Smanji Tekst",
+    dyslexiaFont: "Način za Disleksiju",
+    highContrast: "Visoki Kontrast",
+    invertColors: "Invertuj Boje",
+    grayscale: "Sivi Tonovi",
+    readingGuide: "Vodič za Čitanje",
+    highlightLinks: "Istakni Linkove",
+    colorBlind: "Deuteranopija",
+    resetAll: "Poništi Sve",
+    narrativeOn: "AI Glasovni Čitač",
+    narrativeOff: "Zaustavi AI Glas",
+    zoomFocus: "Lupa Focus",
+    sosAlert: "SOS UPOZORENJE",
+    hoverNote: "Pređite mišem ili dodirnite",
+    closeMenu: "Zatvori meni",
+    accessibilityLabel: "Meni Pristupačnosti Nortech"
+  },
+  'sr': {
+    menuTitle: "Pristupačnost",
+    menuSubtitle: "Tehnologija AI Uključivosti",
+    sosActive: "🚨 SOS UPOZORENJE AKTIVNO",
+    catVision: "Vid i Tipografija",
+    catFilters: "Filteri i Navigacija",
+    catAI: "AI i Pametni Alati",
+    increaseText: "Povećaj Tekst",
+    decreaseText: "Smanji Tekst",
+    dyslexiaFont: "Režim za Disleksiju",
+    highContrast: "Visoki Kontrast",
+    invertColors: "Invertuj Boje",
+    grayscale: "Sivi Tonovi",
+    readingGuide: "Vodič za Čitanje",
+    highlightLinks: "Istakni Linkove",
+    colorBlind: "Deuteranopija",
+    resetAll: "Poništi Sve",
+    narrativeOn: "AI Glasovni Čitač",
+    narrativeOff: "Zaustavi AI Glas",
+    zoomFocus: "Lupa Focus",
+    sosAlert: "SOS UPOZORENJE",
+    hoverNote: "Pređite mišem ili dodirnite",
+    closeMenu: "Zatvori meni",
+    accessibilityLabel: "Meni Pristupačnosti Nortech"
+  },
+  'la': {
+    menuTitle: "Accessibilitas",
+    menuSubtitle: "Technologia Inclusionis AI",
+    sosActive: "🚨 MONITIO SOS ACTIVATA",
+    catVision: "Visio & Typographia",
+    catFilters: "Filtra & Navigatio",
+    catAI: "AI & Instrumenta Intellegentia",
+    increaseText: "Auge Textum",
+    decreaseText: "Minue Textum",
+    dyslexiaFont: "Modus Dyslexiae",
+    highContrast: "Altus Contrastus",
+    invertColors: "Inverte Colores",
+    grayscale: "Gradus Grisei",
+    readingGuide: "Dux Legendi",
+    highlightLinks: "Sublinea Nexus",
+    colorBlind: "Deuteranopia",
+    resetAll: "Zera Omnia",
+    narrativeOn: "Lector Vocis AI",
+    narrativeOff: "Siste Vocem AI",
+    zoomFocus: "Lupa Focus",
+    sosAlert: "MONITIO SOS",
+    hoverNote: "Move murem vel tange",
+    closeMenu: "Claude indicem",
+    accessibilityLabel: "Index Accessibilitatis Nortech"
+  },
+  'pt-MO': {
+    menuTitle: "Acessibilidade",
+    menuSubtitle: "Tecnologia de Inclusão IA",
+    sosActive: "🚨 MODO ALERTA ACTIVO",
+    catVision: "Visão & Tipografia",
+    catFilters: "Filtros & Navegação",
+    catAI: "IA & Funções Avançadas",
+    increaseText: "Aumentar Texto",
+    decreaseText: "Reduzir Texto",
+    dyslexiaFont: "Modo Disléxico",
+    highContrast: "Alto Contraste",
+    invertColors: "Inverter Cores",
+    grayscale: "Escala Cinza",
+    readingGuide: "Guia Leitura",
+    highlightLinks: "Destacar Links",
+    colorBlind: "Deuteranopia",
+    resetAll: "Resetar Tudo",
+    narrativeOn: "IA Narrativa",
+    narrativeOff: "Parar Voz IA",
+    zoomFocus: "Zoom Focus",
+    sosAlert: "ALERTA SOS",
+    hoverNote: "Passe o cursor ou toque",
+    closeMenu: "Fechar menu",
+    accessibilityLabel: "Menu de Acessibilidade Nortech Macau"
+  }
+};
+
+const getLanguageTag = (lang: LanguageCode): string => {
+  const map: Record<string, string> = {
+    'pt-BR': 'pt-BR',
+    'pt-PT': 'pt-PT',
+    'pt-MO': 'pt-PT',
+    'pt-CV': 'pt-PT',
+    'en-US': 'en-US',
+    'en-GB': 'en-GB',
+    'en-AU': 'en-AU',
+    'es': 'es-ES',
+    'es-LA': 'es-419',
+    'fr': 'fr-FR',
+    'de': 'de-DE',
+    'it': 'it-IT',
+    'ru': 'ru-RU',
+    'uk': 'uk-UA',
+    'ro': 'ro-RO',
+    'hr': 'hr-HR',
+    'bs': 'bs-BA',
+    'sr': 'sr-RS',
+    'la': 'la',
+    'fil': 'fil-PH',
+    'th': 'th-TH',
+    'tr': 'tr-TR',
+    'nl': 'nl-NL',
+    'zh-CN': 'zh-CN',
+    'zh-TW': 'zh-TW',
+    'ja': 'ja-JP',
+    'ko': 'ko-KR',
+    'ar': 'ar-SA',
+    'hi': 'hi-IN',
+    'he': 'he-IL',
+    'sw': 'sw-KE',
+  };
+  return map[lang] || 'pt-BR';
+};
+
 const AccessibilityMenu = () => {
+  const { language } = useTranslation();
+  const t = ACC_TRANSLATIONS[language] || ACC_TRANSLATIONS['pt-BR'] || ACC_TRANSLATIONS['en-US'];
+
   const [isOpen, setIsOpen] = useState(false);
   const [grayscale, setGrayscale] = useState(false);
   const [highContrast, setHighContrast] = useState(false);
+  const [invertColors, setInvertColors] = useState(false);
   const [dyslexiaFont, setDyslexiaFont] = useState(false);
+  const [highlightLinks, setHighlightLinks] = useState(false);
   const [colorBlindMode, setColorBlindMode] = useState<string | null>(null);
   const [fontSize, setFontSize] = useState(100);
   const [isSirenActive, setIsSirenActive] = useState(false);
   const [isMenuFogo, setIsMenuFogo] = useState(false);
   
-  // New States
+  // States for IA & Tools
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isReadingGuide, setIsReadingGuide] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isZoomActive, setIsZoomActive] = useState(false);
+
+  // Hover timeout ref for smooth floating behavior
+  const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleMouseEnter = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setIsOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    closeTimeoutRef.current = setTimeout(() => {
+      setIsOpen(false);
+    }, 450);
+  };
+
+  // Close on ESC key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   // Apply filters and styles to root
   useEffect(() => {
@@ -60,8 +588,15 @@ const AccessibilityMenu = () => {
        body.classList.remove('dyslexia-mode');
     }
 
+    if (highlightLinks) {
+      body.classList.add('focus-highlight-mode');
+    } else {
+      body.classList.remove('focus-highlight-mode');
+    }
+
     let filter = "none";
-    if (grayscale) filter = "grayscale(100%)";
+    if (invertColors) filter = "invert(100%) hue-rotate(180deg)";
+    else if (grayscale) filter = "grayscale(100%)";
     else if (highContrast) filter = "contrast(180%) brightness(110%) saturate(50%)";
     else if (colorBlindMode === 'deuteranopia') filter = "url('#deuteranopia')";
     else if (colorBlindMode === 'protanopia') filter = "url('#protanopia')";
@@ -80,9 +615,9 @@ const AccessibilityMenu = () => {
       body.style.cursor = '';
     }
 
-  }, [grayscale, highContrast, fontSize, dyslexiaFont, colorBlindMode, isMenuFogo, isZoomActive]);
+  }, [grayscale, highContrast, invertColors, fontSize, dyslexiaFont, highlightLinks, colorBlindMode, isMenuFogo, isZoomActive]);
 
-  // Mouse move for tracking
+  // Mouse move tracking for guide and zoom
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       setMousePos({ x: e.clientX, y: e.clientY });
@@ -91,7 +626,7 @@ const AccessibilityMenu = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  // IA Narrativa (Text to Speech)
+  // IA Narrativa (Text to Speech in active user language)
   const toggleNarrative = useCallback(() => {
     if (isSpeaking) {
       window.speechSynthesis.cancel();
@@ -100,20 +635,20 @@ const AccessibilityMenu = () => {
     }
 
     const mainContent = document.querySelector('main') || document.body;
-    const textToRead = mainContent.innerText.slice(0, 5000); // Limit to avoid browser hang
+    const textToRead = mainContent.innerText.slice(0, 5000);
     
     if (textToRead) {
       setIsSpeaking(true);
       const utterance = new SpeechSynthesisUtterance(textToRead);
-      utterance.lang = 'pt-BR';
-      utterance.rate = 1.1;
+      utterance.lang = getLanguageTag(language);
+      utterance.rate = 1.05;
       utterance.onend = () => setIsSpeaking(false);
       utterance.onerror = () => setIsSpeaking(false);
       window.speechSynthesis.speak(utterance);
     }
-  }, [isSpeaking]);
+  }, [isSpeaking, language]);
 
-  // Alarme Sonoro
+  // Siren / Emergency Alarm
   useEffect(() => {
     if (isSirenActive) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -148,14 +683,15 @@ const AccessibilityMenu = () => {
     } else {
       setIsSirenActive(true);
       setIsMenuFogo(true);
-      alert("🚨 ALARME Nortech ATIVADO: O sistema visual e sonoro de emergência está em execução.");
     }
   };
 
   const resetAll = () => {
     setGrayscale(false);
     setHighContrast(false);
+    setInvertColors(false);
     setDyslexiaFont(false);
+    setHighlightLinks(false);
     setColorBlindMode(null);
     setFontSize(100);
     setIsSirenActive(false);
@@ -168,41 +704,43 @@ const AccessibilityMenu = () => {
 
   const categories: AccessibilityCategory[] = [
     {
-      title: "Visão & Tipografia",
+      title: t.catVision,
       items: [
-        { icon: <Type className="w-5 h-5" />, label: "Aumentar Texto", action: () => setFontSize(prev => Math.min(prev + 10, 150)) },
-        { icon: <Type className="w-4 h-4" />, label: "Reduzir Texto", action: () => setFontSize(prev => Math.max(prev - 10, 80)) },
-        { icon: <Brain className="w-5 h-5" />, label: "Modo Disléxico", active: dyslexiaFont, action: () => setDyslexiaFont(!dyslexiaFont) },
-        { icon: <Contrast className="w-5 h-5" />, label: "Alto Contraste", active: highContrast, action: () => { setHighContrast(!highContrast); setGrayscale(false); setColorBlindMode(null); } },
+        { icon: <Type className="w-4 h-4" />, label: t.increaseText, action: () => setFontSize(prev => Math.min(prev + 10, 150)) },
+        { icon: <Type className="w-3.5 h-3.5" />, label: t.decreaseText, action: () => setFontSize(prev => Math.max(prev - 10, 80)) },
+        { icon: <Brain className="w-4 h-4" />, label: t.dyslexiaFont, active: dyslexiaFont, action: () => setDyslexiaFont(!dyslexiaFont) },
+        { icon: <Contrast className="w-4 h-4" />, label: t.highContrast, active: highContrast, action: () => { setHighContrast(!highContrast); setGrayscale(false); setInvertColors(false); setColorBlindMode(null); } },
+        { icon: <SunMedium className="w-4 h-4" />, label: t.invertColors, active: invertColors, action: () => { setInvertColors(!invertColors); setHighContrast(false); setGrayscale(false); setColorBlindMode(null); } },
       ]
     },
     {
-      title: "Filtros & Navegação",
+      title: t.catFilters,
       items: [
-        { icon: <Eye className="w-5 h-5" />, label: "Escala Cinza", active: grayscale, action: () => { setGrayscale(!grayscale); setHighContrast(false); } },
-        { icon: <Navigation2 className="w-5 h-5" />, label: "Guia Leitura", active: isReadingGuide, action: () => setIsReadingGuide(!isReadingGuide) },
-        { icon: <Zap className="w-5 h-5" />, label: "Deuteranopia", active: colorBlindMode === 'deuteranopia', action: () => setColorBlindMode(colorBlindMode === 'deuteranopia' ? null : 'deuteranopia') },
-        { icon: <RotateCcw className="w-4 h-4" />, label: "Resetar Tudo", action: resetAll },
+        { icon: <Eye className="w-4 h-4" />, label: t.grayscale, active: grayscale, action: () => { setGrayscale(!grayscale); setHighContrast(false); setInvertColors(false); } },
+        { icon: <Navigation2 className="w-4 h-4" />, label: t.readingGuide, active: isReadingGuide, action: () => setIsReadingGuide(!isReadingGuide) },
+        { icon: <Focus className="w-4 h-4" />, label: t.highlightLinks, active: highlightLinks, action: () => setHighlightLinks(!highlightLinks) },
+        { icon: <Zap className="w-4 h-4" />, label: t.colorBlind, active: colorBlindMode === 'deuteranopia', action: () => setColorBlindMode(colorBlindMode === 'deuteranopia' ? null : 'deuteranopia') },
+        { icon: <RotateCcw className="w-4 h-4 text-cyan" />, label: t.resetAll, action: resetAll },
       ]
     },
     {
-      title: "IA & Funções Premium",
+      title: t.catAI,
       items: [
         { 
-          icon: <Sparkles className={`w-5 h-5 ${isSpeaking ? "animate-spin text-cyan-400" : "text-cyan-400"}`} />, 
-          label: isSpeaking ? "Parar IA" : "IA Narrativa", 
+          icon: isSpeaking ? <VolumeX className="w-4 h-4 text-cyan animate-pulse" /> : <Volume2 className="w-4 h-4 text-cyan" />, 
+          label: isSpeaking ? t.narrativeOff : t.narrativeOn, 
           action: toggleNarrative,
           active: isSpeaking
         },
         { 
-          icon: <Search className="w-5 h-5" />, 
-          label: "Zoom Focus", 
+          icon: <Search className="w-4 h-4" />, 
+          label: t.zoomFocus, 
           action: () => setIsZoomActive(!isZoomActive),
           active: isZoomActive
         },
         { 
-          icon: <Megaphone className={`w-5 h-5 ${isMenuFogo ? "animate-bounce text-white" : "text-orange-500"}`} />, 
-          label: "MENU FOGO", 
+          icon: <Megaphone className={`w-4 h-4 ${isMenuFogo ? "animate-bounce text-white" : "text-amber-400"}`} />, 
+          label: t.sosAlert, 
           action: toggleSiren,
           danger: true,
           active: isMenuFogo
@@ -213,7 +751,7 @@ const AccessibilityMenu = () => {
 
   return (
     <>
-      <svg style={{ position: 'absolute', height: 0, width: 0 }}>
+      <svg style={{ position: 'absolute', height: 0, width: 0 }} aria-hidden="true">
         <filter id="deuteranopia">
           <feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0, 0.7, 0.3, 0, 0, 0, 0, 0.3, 0.7, 0, 0, 0, 0, 0, 1, 0" />
         </filter>
@@ -229,6 +767,13 @@ const AccessibilityMenu = () => {
           letter-spacing: 0.1em !important;
           word-spacing: 0.2em !important;
         }
+        .focus-highlight-mode a, 
+        .focus-highlight-mode button, 
+        .focus-highlight-mode input, 
+        .focus-highlight-mode [role="button"] {
+          outline: 3px solid #00dbff !important;
+          outline-offset: 3px !important;
+        }
         .menu-fogo-active {
           animation: nortech-sos-pulse 1.5s infinite alternate;
         }
@@ -240,33 +785,33 @@ const AccessibilityMenu = () => {
           position: fixed;
           left: 0;
           width: 100%;
-          height: 1.5rem;
-          background: rgba(0, 219, 255, 0.2);
-          border-top: 2px solid rgba(0, 219, 255, 0.5);
-          border-bottom: 2px solid rgba(0, 219, 255, 0.5);
+          height: 1.8rem;
+          background: rgba(0, 219, 255, 0.25);
+          border-top: 2px solid rgba(0, 219, 255, 0.7);
+          border-bottom: 2px solid rgba(0, 219, 255, 0.7);
           pointer-events: none;
-          z-index: 9999;
+          z-index: 99999;
           transform: translateY(-50%);
         }
         .zoom-overlay {
           position: fixed;
           pointer-events: none;
-          z-index: 9998;
-          width: 200px;
-          height: 200px;
+          z-index: 99998;
+          width: 180px;
+          height: 180px;
           border-radius: 50%;
-          border: 4px solid white;
-          box-shadow: 0 0 50px rgba(0,0,0,0.5);
+          border: 3px solid rgba(0,219,255,0.8);
+          box-shadow: 0 0 30px rgba(0,219,255,0.4);
           overflow: hidden;
           display: flex;
           align-items: center;
           justify-content: center;
           background: rgba(255,255,255,0.1);
-          backdrop-filter: blur(10px) scale(1.5);
+          backdrop-filter: blur(8px) scale(1.4);
         }
       `}} />
 
-      {/* Reading Guide */}
+      {/* Reading Guide Line */}
       {isReadingGuide && (
         <div 
           className="reading-guide" 
@@ -274,150 +819,182 @@ const AccessibilityMenu = () => {
         />
       )}
 
-      {/* Zoom Focus (Magnifier) */}
+      {/* Zoom Magnifier Lens */}
       {isZoomActive && (
         <div 
           className="zoom-overlay" 
           style={{ 
-            left: mousePos.x - 100, 
-            top: mousePos.y - 100 
+            left: mousePos.x - 90, 
+            top: mousePos.y - 90 
           }}
         >
-          <div className="w-1 h-1 bg-cyan-400 rounded-full" />
+          <div className="w-1.5 h-1.5 bg-cyan rounded-full shadow-[0_0_10px_#00dbff]" />
         </div>
       )}
 
-      {/* Floating Launcher */}
-      <motion.button
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        onClick={() => setIsOpen(true)}
-        className={`fixed left-8 bottom-8 z-50 w-16 h-16 rounded-[1.5rem] flex items-center justify-center shadow-2xl transition-all duration-500 backdrop-blur-xl border ${
-          isMenuFogo 
-            ? "bg-red-600 border-red-400 text-white animate-pulse" 
-            : "bg-cyan-500 hover:bg-cyan-400 border-cyan-500/50 text-black shadow-[0_10px_40px_rgba(6,182,212,0.3)] hover:shadow-[0_15px_50px_rgba(6,182,212,0.5)]"
-        }`}
+      {/* Floating Container: Wrapper for launcher + hover panel */}
+      <div 
+        className="fixed left-6 bottom-6 z-[9999] group/acc"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
       >
-        <Accessibility size={32} />
-      </motion.button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <div className="fixed inset-0 z-[60] flex items-center justify-start p-6">
+        {/* Floating Menu Panel */}
+        <AnimatePresence>
+          {isOpen && (
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsOpen(false)}
-              className="absolute inset-0 bg-black/80 backdrop-blur-md cursor-pointer"
-            />
-
-            <motion.div
-              initial={{ x: -100, opacity: 0, scale: 0.95 }}
-              animate={{ x: 0, opacity: 1, scale: 1 }}
-              exit={{ x: -100, opacity: 0, scale: 0.95 }}
-              className={`w-full max-w-sm rounded-[3.5rem] shadow-[0_0_100px_rgba(0,0,0,0.5)] relative z-10 overflow-hidden flex flex-col max-h-[90vh] border transition-colors duration-700 ${
-                isMenuFogo ? "bg-red-950/90 border-red-500" : "bg-[#0a0a0a] border-white/10"
+              role="dialog"
+              aria-label={t.accessibilityLabel}
+              initial={{ opacity: 0, y: 15, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 15, scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+              className={`absolute bottom-20 left-0 w-[340px] sm:w-[380px] rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden border backdrop-blur-3xl transition-colors duration-500 ${
+                isMenuFogo 
+                  ? "bg-slate-950/95 border-red-500/80 shadow-[0_0_40px_rgba(239,68,68,0.4)]" 
+                  : "bg-slate-950/95 border-cyan/30 shadow-[0_0_40px_rgba(0,219,255,0.25)]"
               }`}
             >
-              {/* Premium Header */}
-              <div className={`p-8 relative overflow-hidden flex items-center gap-6 transition-colors ${
-                  isMenuFogo ? "bg-linear-to-br from-red-600 to-orange-700" : "bg-cyan-500"
+              {/* Premium Eye-Catching Header with Image */}
+              <div className={`p-5 relative overflow-hidden flex items-center justify-between gap-4 border-b ${
+                isMenuFogo 
+                  ? "bg-gradient-to-r from-red-950 via-slate-900 to-red-900 border-red-500/30" 
+                  : "bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border-slate-800"
               }`}>
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-3xl -mr-10 -mt-10 rounded-full" />
+                {/* Background Glow */}
+                <div className="absolute top-0 right-0 w-32 h-32 bg-cyan/10 blur-2xl rounded-full pointer-events-none" />
                 
-                <div className={`relative z-10 w-16 h-16 rounded-full overflow-hidden border-2 shadow-xl shrink-0 ${isMenuFogo ? "border-white/20" : "border-black/20"}`}>
-                  <Image 
-                    src="/Nortech Accessibility.png" 
-                    alt="Nortech Accessibility" 
-                    fill 
-                    className="object-cover"
-                  />
-                </div>
+                <div className="flex items-center gap-3.5 relative z-10">
+                  {/* Brand Image Container with Glowing Ring */}
+                  <div className={`relative w-12 h-12 rounded-2xl overflow-hidden border-2 shadow-lg shrink-0 p-0.5 transition-transform duration-300 hover:scale-105 ${
+                    isMenuFogo ? "border-red-500 shadow-red-500/40" : "border-cyan shadow-cyan/40"
+                  }`}>
+                    <div className="relative w-full h-full rounded-xl overflow-hidden bg-slate-900">
+                      <Image 
+                        src="/Nortech Accessibility.png" 
+                        alt="Nortech Accessibility" 
+                        fill 
+                        className="object-cover"
+                        priority
+                      />
+                    </div>
+                  </div>
 
-                <div className="relative z-10 flex-1">
-                   <h2 className={`text-lg font-black uppercase italic tracking-tighter leading-none mb-2 ${isMenuFogo ? "text-white" : "text-black"}`}>
-                     Nortech Accessibility
-                   </h2>
-                   <div className="flex items-center gap-2">
-                     <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${isMenuFogo ? "bg-red-200" : "bg-black"}`} />
-                     <p className={`text-[10px] font-black uppercase tracking-[0.3em] ${isMenuFogo ? "text-white/70" : "text-black/70"}`}>
-                       {isMenuFogo ? "SISTEMA SOS ATIVO" : "Engenharia de Inclusão"}
-                     </p>
-                   </div>
+                  <div className="flex flex-col">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-cyan animate-pulse" />
+                      <h2 className="text-sm font-extrabold text-white tracking-tight">
+                        Nortech <span className="text-cyan">{t.menuTitle}</span>
+                      </h2>
+                    </div>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                      {isMenuFogo ? t.sosActive : t.menuSubtitle}
+                    </span>
+                  </div>
                 </div>
                 
                 <button 
                   onClick={() => setIsOpen(false)}
-                  className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all relative z-10 ${isMenuFogo ? "bg-black/20 hover:bg-black/40 text-white" : "bg-black/10 hover:bg-black/20 text-black"}`}
+                  className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors relative z-10"
+                  aria-label={t.closeMenu}
                 >
-                  <X size={24} />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
               {/* Grid Content */}
-              <div className="p-10 space-y-12 overflow-y-auto custom-scrollbar">
+              <div className="p-4 space-y-4 max-h-[380px] overflow-y-auto custom-scrollbar">
                 {categories.map((cat, idx) => (
-                  <div key={idx} className="space-y-6">
-                    <div className="flex items-center gap-4">
-                      <div className={`h-px flex-1 ${isMenuFogo ? "bg-red-500/20" : "bg-white/5"}`} />
-                      <h3 className={`text-[10px] uppercase font-black tracking-[0.4em] transition-colors ${
-                        isMenuFogo ? "text-red-400" : "text-cyan-400"
-                      }`}>
+                  <div key={idx} className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-cyan/80">
                         {cat.title}
-                      </h3>
-                      <div className={`h-px flex-1 ${isMenuFogo ? "bg-red-500/20" : "bg-white/5"}`} />
+                      </span>
+                      <div className="h-px flex-1 bg-slate-800" />
                     </div>
                     
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-2">
                       {cat.items.map((item, itemIdx) => (
-                        <motion.button
+                        <button
                           key={itemIdx}
-                          whileHover={{ y: -2 }}
-                          whileTap={{ scale: 0.98 }}
                           onClick={item.action}
-                          className={`flex flex-col items-center justify-center p-6 rounded-[2rem] border transition-all gap-4 text-center group relative overflow-hidden ${
+                          aria-pressed={item.active}
+                          className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all text-xs font-bold ${
                             item.active
                               ? isMenuFogo 
-                                ? "bg-red-500 border-red-400 text-white shadow-[0_10px_30px_rgba(239,68,68,0.3)]" 
-                                : "bg-cyan-500 border-cyan-400 text-black shadow-[0_10px_30px_rgba(6,182,212,0.3)]"
-                              : isMenuFogo 
-                                ? "bg-red-900/20 border-red-500/20 hover:border-red-500/50 text-red-200" 
-                                : "bg-white/[0.03] border-white/5 hover:border-white/20 hover:bg-white/[0.06] text-gray-400 hover:text-white"
+                                ? "bg-red-600 border-red-400 text-white shadow-[0_0_15px_rgba(239,68,68,0.4)]" 
+                                : "bg-cyan/20 border-cyan text-cyan shadow-[0_0_15px_rgba(0,219,255,0.2)]"
+                              : item.danger
+                                ? "bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20"
+                                : "bg-slate-900/60 border-slate-800/80 hover:border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800/60"
                           }`}
                         >
-                          <div className={`transition-all duration-500 group-hover:scale-110 ${item.danger ? "text-red-500 animate-pulse" : ""}`}>
-                            {item.icon}
-                          </div>
-                          <span className="text-[10px] font-black uppercase tracking-widest leading-none">
+                          <div className="shrink-0">{item.icon}</div>
+                          <span className="truncate leading-tight text-[11px]">
                             {item.label}
                           </span>
-                        </motion.button>
+                        </button>
                       ))}
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Premium Footer */}
-              <div className={`p-8 bg-black/40 border-t border-white/5 flex flex-col items-center gap-4`}>
-                 <div className="flex gap-2">
-                    {[1, 2, 3].map(i => (
-                      <div key={i} className={`w-1 h-1 rounded-full ${isMenuFogo ? "bg-red-500/30" : "bg-white/10"}`} />
-                    ))}
-                 </div>
-                 <p className="text-[9px] text-gray-600 font-black uppercase tracking-[0.5em]">
-                   Nortech Universal Interface
-                 </p>
+              {/* Footer Badge */}
+              <div className="px-4 py-2.5 bg-slate-900/80 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400 font-semibold">
+                <span className="flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-cyan" /> Nortech Inclusion Suite
+                </span>
+                <span className="text-cyan font-bold">{t.hoverNote}</span>
               </div>
             </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Floating Eye-Catching Launcher Button */}
+        <motion.div
+          role="button"
+          aria-expanded={isOpen}
+          aria-label={t.accessibilityLabel}
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setIsOpen(!isOpen)}
+          className={`flex items-center gap-2.5 p-2 pr-4 rounded-2xl cursor-pointer shadow-2xl transition-all duration-300 backdrop-blur-xl border ${
+            isMenuFogo 
+              ? "bg-red-600 border-red-400 text-white shadow-[0_0_30px_rgba(239,68,68,0.6)] animate-pulse" 
+              : "bg-slate-900/90 hover:bg-slate-900 border-cyan/40 text-white shadow-[0_0_30px_rgba(0,219,255,0.35)] hover:shadow-[0_0_40px_rgba(0,219,255,0.5)]"
+          }`}
+        >
+          {/* Avatar Image with Glowing Pulsing Border */}
+          <div className="relative w-10 h-10 rounded-xl overflow-hidden border-2 border-cyan shadow-[0_0_12px_rgba(0,219,255,0.6)] shrink-0">
+            <Image 
+              src="/Nortech Accessibility.png" 
+              alt="Nortech Accessibility" 
+              fill 
+              className="object-cover"
+              priority
+            />
           </div>
-        )}
-      </AnimatePresence>
+
+          <div className="flex flex-col text-left">
+            <span className="text-xs font-black tracking-tight text-white flex items-center gap-1">
+              {t.menuTitle} <Accessibility className="w-3.5 h-3.5 text-cyan animate-bounce" />
+            </span>
+            <span className="text-[9px] font-extrabold uppercase tracking-wider text-cyan">
+              {t.hoverNote}
+            </span>
+          </div>
+
+          {/* Active Features Count Dot */}
+          {(grayscale || highContrast || invertColors || dyslexiaFont || highlightLinks || colorBlindMode || fontSize !== 100 || isSpeaking || isReadingGuide || isZoomActive) && (
+            <span className="w-2.5 h-2.5 rounded-full bg-cyan shadow-[0_0_8px_#00dbff] animate-ping" />
+          )}
+        </motion.div>
+      </div>
     </>
   );
 };
 
 export default AccessibilityMenu;
+

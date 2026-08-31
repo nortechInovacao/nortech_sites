@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Network, ArrowRight, Layers, ShieldCheck, MapPin } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
 
 export default function Hero() {
+  const { t } = useTranslation();
+
   return (
     <section
       id="hero"
@@ -25,19 +28,19 @@ export default function Hero() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-cyan" /> Nortech Inovação · São Luís, MA & Atendimento Nacional
+              <MapPin className="w-3.5 h-3.5 text-cyan" /> {t.hero.badge}
             </span>
           </div>
 
           {/* Main Headline */}
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.15] tracking-tight text-white max-w-4xl mx-auto">
-            Tecnologia para transformar <br />
-            <span className="text-cyan bg-clip-text">problemas reais em soluções.</span>
+            {t.hero.headline1} <br />
+            <span className="text-cyan bg-clip-text">{t.hero.headline2}</span>
           </h1>
 
           {/* Subtitle */}
           <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
-            A Nortech Inovação conecta software, inteligência artificial, infraestrutura, dados, segurança e outras especialidades para desenvolver soluções tecnológicas para empresas, empreendedores e organizações.
+            {t.hero.subtitle}
           </p>
 
           {/* Action Buttons */}
@@ -46,14 +49,14 @@ export default function Hero() {
               href="#sobre-nortech"
               className="w-full sm:w-auto px-8 py-3.5 border border-slate-700 hover:border-cyan text-white rounded-xl transition-all text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 bg-slate-900"
             >
-              <span>Conheça a Nortech</span>
+              <span>{t.hero.btnKnow}</span>
             </Link>
 
             <Link
               href="/contatos"
               className="w-full sm:w-auto px-8 py-3.5 bg-cyan hover:bg-cyan/90 text-black font-extrabold rounded-xl transition-all shadow-[0_0_25px_rgba(0,219,255,0.25)] text-xs uppercase tracking-wider flex items-center justify-center gap-2"
             >
-              <span>Fale com a Nortech</span>
+              <span>{t.hero.btnContact}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -68,22 +71,22 @@ export default function Hero() {
         >
           <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-center space-y-0.5">
             <p className="text-xl sm:text-2xl font-extrabold text-cyan">17</p>
-            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Especialidades Conectadas</p>
+            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{t.hero.stat1Label}</p>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-center space-y-0.5">
             <p className="text-xl sm:text-2xl font-extrabold text-cyan">100%</p>
-            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Projetos Sob Medida</p>
+            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{t.hero.stat2Label}</p>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-center space-y-0.5">
-            <p className="text-xl sm:text-2xl font-extrabold text-cyan">SLA Crítico</p>
-            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Atendimento & NOC 24/7</p>
+            <p className="text-xl sm:text-2xl font-extrabold text-cyan">{t.hero.stat3Value}</p>
+            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{t.hero.stat3Label}</p>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-center space-y-0.5">
-            <p className="text-xl sm:text-2xl font-extrabold text-cyan">Brasil</p>
-            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Origem MA & Visão Nacional</p>
+            <p className="text-xl sm:text-2xl font-extrabold text-cyan">{t.hero.stat4Value}</p>
+            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{t.hero.stat4Label}</p>
           </div>
         </motion.div>
 

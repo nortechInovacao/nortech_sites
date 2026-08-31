@@ -2,8 +2,11 @@
 
 import { motion } from "framer-motion";
 import { Cpu, Network, ShieldCheck, Code2, Layers } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
 
 export default function AboutNortech() {
+  const { t } = useTranslation();
+
   return (
     <section id="sobre-nortech" className="py-20 bg-slate-950 text-white relative border-b border-slate-800/80">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,30 +23,26 @@ export default function AboutNortech() {
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan/10 border border-cyan/20 text-cyan text-xs font-bold uppercase tracking-wider">
               <Layers className="w-3.5 h-3.5" />
-              <span>Visão Institucional</span>
+              <span>{t.about.badge}</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              O que é a Nortech?
+              {t.about.title}
             </h2>
 
             <div className="space-y-4 text-slate-300 text-base sm:text-lg leading-relaxed font-normal">
-              <p>
-                A Nortech é uma empresa de tecnologia e inovação que reúne diferentes especialidades para criar, implementar e evoluir soluções digitais.
-              </p>
-              <p>
-                Em vez de trabalhar com uma única área, estruturamos um ecossistema onde software, inteligência artificial, dados, infraestrutura, segurança, design e outras competências podem atuar juntas em um mesmo projeto.
-              </p>
+              <p>{t.about.p1}</p>
+              <p>{t.about.p2}</p>
             </div>
 
             {/* Destaque Institucional */}
             <div className="mt-6 p-6 rounded-2xl bg-slate-900 border border-slate-800 relative overflow-hidden space-y-2">
               <div className="absolute top-0 left-0 w-1 h-full bg-cyan" />
               <p className="text-lg font-bold text-white leading-snug">
-                Não somos apenas uma software house.
+                {t.about.highlight1}
               </p>
               <p className="text-sm text-slate-400 leading-relaxed">
-                Somos uma estrutura tecnológica construída para conectar pessoas, conhecimento e soluções.
+                {t.about.highlight2}
               </p>
             </div>
           </motion.div>
@@ -60,9 +59,9 @@ export default function AboutNortech() {
               <div className="w-10 h-10 rounded-xl bg-cyan/10 border border-cyan/20 flex items-center justify-center text-cyan">
                 <Code2 className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-white">Engenharia de Software</h3>
+              <h3 className="text-sm font-bold text-white">{t.about.card1Title}</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Desenvolvimento de sistemas robustos, portais, APIs e microsserviços.
+                {t.about.card1Desc}
               </p>
             </div>
 
@@ -70,9 +69,9 @@ export default function AboutNortech() {
               <div className="w-10 h-10 rounded-xl bg-cyan/10 border border-cyan/20 flex items-center justify-center text-cyan">
                 <Cpu className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-white">Inteligência & Dados</h3>
+              <h3 className="text-sm font-bold text-white">{t.about.card2Title}</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Modelos preditivos, agentes conversacionais e engenharia de dados.
+                {t.about.card2Desc}
               </p>
             </div>
 
@@ -80,9 +79,9 @@ export default function AboutNortech() {
               <div className="w-10 h-10 rounded-xl bg-cyan/10 border border-cyan/20 flex items-center justify-center text-cyan">
                 <Network className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-white">Infraestrutura & Redes</h3>
+              <h3 className="text-sm font-bold text-white">{t.about.card3Title}</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Cabeamento estruturado, servidores, telefonia IP e suporte NOC.
+                {t.about.card3Desc}
               </p>
             </div>
 
@@ -90,9 +89,9 @@ export default function AboutNortech() {
               <div className="w-10 h-10 rounded-xl bg-cyan/10 border border-cyan/20 flex items-center justify-center text-cyan">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-white">Segurança & Governança</h3>
+              <h3 className="text-sm font-bold text-white">{t.about.card4Title}</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Proteção cibernética, Pentest, conformidade LGPD e continuidade.
+                {t.about.card4Desc}
               </p>
             </div>
           </motion.div>

@@ -6,6 +6,7 @@ import "./globals.css";
 
 import { Outfit } from "next/font/google";
 import { ThemeProvider } from "@/app/components/ThemeProvider";
+import { LanguageProvider } from "@/lib/i18n";
 
 const fontMain = Outfit({
   subsets: ["latin"],
@@ -41,17 +42,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/Nortech Inovação.png" />
       </head>
       <body className="relative min-h-screen flex flex-col bg-background text-foreground selection:bg-cyan selection:text-black antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Header />
-          <main className="flex-1 overflow-x-hidden">{children}</main>
-          <Footer />
-          <ClientLayoutExtras />
-        </ThemeProvider>
+        <LanguageProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <Header />
+            <main className="flex-1 overflow-x-hidden">{children}</main>
+            <Footer />
+            <ClientLayoutExtras />
+          </ThemeProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

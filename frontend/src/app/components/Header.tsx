@@ -5,11 +5,14 @@ import { LogIn, Menu, ChevronDown, Network, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { ThemeToggle } from "@/app/components/ThemeToggle";
+import { LanguageSelector } from "@/app/components/LanguageSelector";
 import { NORTECH_ECOSYSTEMS } from "@/data/ecosystems";
+import { useTranslation } from "@/lib/i18n";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isEcosystemsHovered, setIsEcosystemsHovered] = useState(false);
+  const { t } = useTranslation();
 
   return (
     <header className="w-full bg-background/90 backdrop-blur-xl text-foreground border-b border-slate-200 dark:border-slate-800/80 sticky top-0 z-50 transition-colors">
@@ -41,21 +44,21 @@ const Header = () => {
             href="/"
             className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:text-cyan transition-colors"
           >
-            Início
+            {t.header.nav.home}
           </Link>
 
           <Link
             href="/sobre"
             className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:text-cyan transition-colors"
           >
-            Sobre
+            {t.header.nav.about}
           </Link>
 
           <Link
             href="/servicos"
             className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:text-cyan transition-colors"
           >
-            Serviços
+            {t.header.nav.services}
           </Link>
 
           {/* Ecosystems Mega Menu Dropdown */}
@@ -68,8 +71,10 @@ const Header = () => {
               href="/ecossistemas"
               className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:text-cyan transition-colors py-2"
             >
-              <span>Ecossistemas</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan/10 text-cyan border border-cyan/20">17</span>
+              <span>{t.header.nav.ecosystems}</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan/10 text-cyan border border-cyan/20">
+                {t.header.nav.ecosystemsBadge}
+              </span>
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isEcosystemsHovered ? 'rotate-180 text-cyan' : ''}`} />
             </Link>
 
@@ -86,10 +91,10 @@ const Header = () => {
                   <div className="bg-card-bg/95 backdrop-blur-2xl border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xl grid grid-cols-3 gap-4">
                     <div className="col-span-3 pb-3 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Unidades de Negócio & Ecossistemas Nortech
+                        {t.header.nav.ecosystemsSubtitle}
                       </span>
                       <Link href="/ecossistemas" className="text-xs text-cyan font-semibold hover:underline">
-                        Ver catálogo completo →
+                        {t.header.nav.ecosystemsCatalog}
                       </Link>
                     </div>
 
@@ -119,40 +124,41 @@ const Header = () => {
             className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan hover:text-cyan/80 transition-colors"
           >
             <Network className="w-3.5 h-3.5" />
-            <span>Nortech Network</span>
+            <span>{t.header.nav.network}</span>
           </Link>
 
           <Link
             href="/plans"
             className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:text-cyan transition-colors"
           >
-            Planos
+            {t.header.nav.plans}
           </Link>
 
           <Link
             href="/contatos"
             className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:text-cyan transition-colors"
           >
-            Contato
+            {t.header.nav.contact}
           </Link>
         </nav>
 
-        {/* Right Section: Theme Toggle + Login */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Right Section: Language Selector + Theme Toggle + Login */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <LanguageSelector />
           <ThemeToggle />
 
           <Link
             href="/login"
-            className="flex items-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white dark:text-slate-100 border border-slate-700 dark:border-slate-700 px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all shadow-sm group"
+            className="flex items-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white dark:text-slate-100 border border-slate-700 dark:border-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-bold tracking-wide transition-all shadow-sm group"
           >
             <LogIn className="w-3.5 h-3.5 text-cyan group-hover:translate-x-0.5 transition-transform" />
-            <span className="hidden sm:inline">Área do Cliente</span>
+            <span className="hidden sm:inline">{t.header.nav.clientArea}</span>
           </Link>
 
           {/* Mobile Drawer Trigger */}
           <button
             className="lg:hidden text-slate-700 dark:text-slate-300 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            aria-label="Abrir menu"
+            aria-label={t.header.nav.openMenu}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X className="w-6 h-6 text-cyan" /> : <Menu className="w-6 h-6 text-cyan" />}
@@ -172,15 +178,15 @@ const Header = () => {
           >
             <nav className="flex flex-col gap-4">
               {[
-                { name: "Início", href: "/" },
-                { name: "Sobre a Nortech", href: "/sobre" },
-                { name: "Serviços", href: "/servicos" },
-                { name: "Ver todos os 17 Ecossistemas", href: "/ecossistemas" },
-                { name: "Nortech Network (Infra & Suporte)", href: "/nortech-network" },
-                { name: "Planos Corporativos", href: "/plans" },
-                { name: "Blog & Notícias", href: "/blog" },
-                { name: "Carreiras", href: "/carreiras" },
-                { name: "Fale Conosco", href: "/contatos" }
+                { name: t.header.mobile.home, href: "/" },
+                { name: t.header.mobile.about, href: "/sobre" },
+                { name: t.header.mobile.services, href: "/servicos" },
+                { name: t.header.mobile.ecosystems, href: "/ecossistemas" },
+                { name: t.header.mobile.network, href: "/nortech-network" },
+                { name: t.header.mobile.plans, href: "/plans" },
+                { name: t.header.mobile.blog, href: "/blog" },
+                { name: t.header.mobile.careers, href: "/carreiras" },
+                { name: t.header.mobile.contact, href: "/contatos" }
               ].map((item) => (
                 <Link
                   key={item.name}
@@ -198,7 +204,7 @@ const Header = () => {
                   className="w-full text-center bg-cyan text-black font-bold py-3 rounded-xl text-xs uppercase tracking-wider"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  Acessar Área do Cliente / Portal
+                  {t.header.mobile.clientPortal}
                 </Link>
               </div>
             </nav>

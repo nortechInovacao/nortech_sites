@@ -3,8 +3,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { FOOTER_NAV_SECTIONS } from '@/data/navigation';
 import { ShieldCheck, Mail, MapPin, Phone } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 export default function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer className="w-full bg-slate-950 text-slate-300 border-t border-slate-800 pt-16 pb-12">
       <div className="max-w-[1536px] mx-auto px-4 lg:px-8">
@@ -28,14 +31,14 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Plataforma tecnológica enterprise modular. Engenharia de software, inteligência artificial, infraestrutura de redes, cyber security e transição digital para empresas de alta performance.
+              {t.footer.description}
             </p>
 
             {/* Contact Quick Highlights */}
             <div className="space-y-2 pt-2 text-xs text-slate-400">
               <div className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-cyan shrink-0" />
-                <span>São Luís — MA | Atendimento Nacional</span>
+                <span>{t.footer.location}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-cyan shrink-0" />
@@ -43,7 +46,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-cyan shrink-0" />
-                <span>Central NOC 24/7: 0800 591 0420</span>
+                <span>{t.footer.noc}</span>
               </div>
             </div>
           </div>
@@ -84,7 +87,7 @@ export default function Footer() {
           </div>
 
           <div className="text-center md:text-right">
-            <p>© {new Date().getFullYear()} Nortech Inovação. Todos os direitos reservados.</p>
+            <p>© {new Date().getFullYear()} Nortech Inovação. {t.footer.copyright}</p>
           </div>
         </div>
 

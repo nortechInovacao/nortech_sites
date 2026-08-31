@@ -5,9 +5,11 @@ import { motion } from "framer-motion";
 import { NORTECH_ECOSYSTEMS, NORTECH_CATEGORIES } from "@/data/ecosystems";
 import Link from "next/link";
 import { ArrowUpRight, Cpu, Layers } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
 
 export default function EcosystemsGrid() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const { t } = useTranslation();
 
   const filteredEcosystems = activeCategory === "all"
     ? NORTECH_ECOSYSTEMS
@@ -21,15 +23,15 @@ export default function EcosystemsGrid() {
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan/10 border border-cyan/20 text-cyan text-xs font-bold uppercase tracking-wider">
             <Layers className="w-3.5 h-3.5" />
-            <span>Ecossistema de Especialidades</span>
+            <span>{t.ecosystems.badge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-            Um ecossistema de especialidades.
+            {t.ecosystems.title}
           </h2>
 
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            A Nortech reúne diferentes unidades tecnológicas preparadas para atuar de forma individual ou totalmente integrada em um único projeto.
+            {t.ecosystems.subtitle}
           </p>
         </div>
 
@@ -97,7 +99,7 @@ export default function EcosystemsGrid() {
                   href={eco.href}
                   className="text-xs font-bold text-cyan hover:underline inline-flex items-center gap-1"
                 >
-                  Conhecer especialidade →
+                  {t.ecosystems.learnMore}
                 </Link>
               </div>
             </motion.div>
