@@ -1,0 +1,206 @@
+import type { Translations } from './pt-BR';
+
+export const fr: Translations = {
+  header: {
+    nav: { home: "Accueil", about: "À propos", services: "Services", ecosystems: "Écosystèmes", ecosystemsBadge: "17", ecosystemsSubtitle: "Unités commerciales & Écosystèmes Nortech", ecosystemsCatalog: "Voir le catalogue complet →", network: "Nortech Network", plans: "Plans", contact: "Contact", clientArea: "Espace Client", openMenu: "Ouvrir le menu" },
+    mobile: { home: "Accueil", about: "À propos de Nortech", services: "Services", ecosystems: "Voir les 17 Écosystèmes", network: "Nortech Network (Infra & Support)", plans: "Plans Entreprise", blog: "Blog & Actualités", careers: "Carrières", contact: "Contactez-nous", clientPortal: "Accéder à l'Espace Client / Portail" },
+  },
+  hero: {
+    badge: "Nortech Inovação · São Luís, MA & Service National",
+    headline1: "La technologie pour transformer",
+    headline2: "les vrais problèmes en solutions.",
+    subtitle: "Nortech Inovação connecte logiciels, intelligence artificielle, infrastructure, données, sécurité et autres spécialités pour développer des solutions technologiques pour les entreprises, entrepreneurs et organisations.",
+    btnKnow: "Découvrir Nortech",
+    btnContact: "Parler à Nortech",
+    stat1Label: "Spécialités Connectées",
+    stat2Label: "Projets Sur Mesure",
+    stat3Value: "SLA Critique",
+    stat3Label: "Support & NOC 24/7",
+    stat4Value: "Brésil",
+    stat4Label: "Origine MA & Vision Nationale",
+  },
+  about: {
+    badge: "Vision Institutionnelle",
+    title: "Qu'est-ce que Nortech?",
+    p1: "Nortech est une entreprise de technologie et d'innovation qui réunit différentes spécialités pour créer, implémenter et faire évoluer des solutions numériques.",
+    p2: "Au lieu de travailler avec un seul domaine, nous structurons un écosystème où logiciels, intelligence artificielle, données, infrastructure, sécurité, design et autres compétences peuvent travailler ensemble sur le même projet.",
+    highlight1: "Nous ne sommes pas seulement une software house.",
+    highlight2: "Nous sommes une structure technologique construite pour connecter personnes, connaissances et solutions.",
+    card1Title: "Génie Logiciel",
+    card1Desc: "Développement de systèmes robustes, portails, APIs et microservices.",
+    card2Title: "Intelligence & Données",
+    card2Desc: "Modèles prédictifs, agents conversationnels et ingénierie des données.",
+    card3Title: "Infrastructure & Réseaux",
+    card3Desc: "Câblage structuré, serveurs, téléphonie IP et support NOC.",
+    card4Title: "Sécurité & Gouvernance",
+    card4Desc: "Protection cybernétique, Pentest, conformité LGPD et continuité.",
+  },
+  audience: {
+    badge: "Opération Multi-sectorielle",
+    title: "Technologie pour différents moments et besoins.",
+    subtitle: "Nous structurons des équipes et des solutions alignées sur la maturité et l'échelle de chaque opération.",
+    items: [
+      { title: "Entreprises", badge: "Entreprise", description: "Systèmes intégrés, automatisation des processus, infrastructure résiliente, gestion des données, intelligence artificielle et cybersécurité." },
+      { title: "Startups", badge: "Innovation & Échelle", description: "Développement rapide de MVPs, architecture de produits numériques scalables, UX/UI axé sur la conversion et soutien à la croissance." },
+      { title: "Entrepreneurs", badge: "Nouvelles Idées", description: "Validation d'idées, construction de prototypes fonctionnels, outils de gestion sur mesure et conseil technologique." },
+      { title: "Professionnels et Freelances", badge: "Solutions Directes", description: "Portails web haute performance, systèmes de service, automatisation des routines et solutions numériques personnalisées." },
+      { title: "Organisations", badge: "Secteur Public et Tiers Secteur", description: "Technologie pour l'impact social, accessibilité numérique WCAG, infrastructure de données ouvertes et projets d'innovation urbaine." },
+    ]
+  },
+  ecosystems: { badge: "Écosystème de Spécialités", title: "Un écosystème de spécialités.", subtitle: "Nortech réunit différentes unités technologiques prêtes à agir individuellement ou totalement intégrées dans un seul projet.", learnMore: "Découvrir la spécialité →" },
+  synergy: {
+    badge: "Intégration de Spécialités",
+    title: "Une solution peut impliquer plusieurs spécialités.",
+    subtitle: "Vous n'avez pas besoin d'embaucher ou de gérer chaque domaine séparément. Nortech organise et coordonne la combinaison exacte de spécialités nécessaires pour résoudre votre défi.",
+    exampleLabel: "Exemple Pratique",
+    exampleTitle: "Développement d'une Plateforme Intelligente d'Entreprise",
+    coordination: "Coordination Unifiée Nortech",
+    footerTitle: "Votre entreprise ne traite qu'avec un seul point de contact et une seule direction technique.",
+    footerSub: "Nous éliminons les bruits de communication entre différents fournisseurs de logiciels, d'infrastructure et de sécurité.",
+    footerCta: "Construisez le blueprint de votre projet",
+    steps: [
+      { title: "Design Studio", desc: "Cartographie de l'expérience, recherche utilisateurs et création du Design System de la plateforme." },
+      { title: "Software", desc: "Ingénierie d'architecture web/mobile, création d'APIs robustes et microservices." },
+      { title: "AI", desc: "Intégration d'intelligence prédictive, automatisation des flux et agents de données." },
+      { title: "Cloud", desc: "Orchestration d'environnement haute disponibilité avec scalabilité automatique." },
+      { title: "Cyber Security", desc: "Blindage des données, Pentest, gestion Zero Trust et audit LGPD." },
+      { title: "Data Analytics", desc: "Surveillance en temps réel des KPIs métier avec BI prédictif." },
+    ]
+  },
+  wizard: {
+    badge: "Outil de Diagnostic",
+    title: "Construisez votre solution",
+    subtitle: "Sélectionnez le scénario de votre opération et découvrez la combinaison de domaines suggérée pour votre projet.",
+    step1Label: "1. Que voulez-vous faire?",
+    step2Label: "2. Quelle est la taille de l'opération?",
+    step3Label: "3. Qu'avez-vous déjà?",
+    resultLabel: "Résultat de l'Analyse",
+    resultTitle: "Domaines possibles de Nortech pour votre projet",
+    resultNote: "Ce diagnostic est un point de départ pour comprendre votre contexte technique et métier.",
+    resultCta: "Demander une proposition technique",
+    actions: [
+      { id: "criar", label: "Créer", desc: "Nouveau système, portail ou application" },
+      { id: "melhorar", label: "Améliorer", desc: "Refactorisation et évolution du système existant" },
+      { id: "automatizar", label: "Automatiser", desc: "Processus manuels et robots opérationnels" },
+      { id: "proteger", label: "Protéger", desc: "Sécurité des données et conformité LGPD" },
+      { id: "analisar", label: "Analyser", desc: "Intelligence des données et tableaux de bord" },
+      { id: "lançar", label: "Lancer", desc: "Lancer un nouveau produit ou MVP sur le marché" },
+    ],
+    sizes: [
+      { id: "autonomo", label: "Professionnel / Freelance" },
+      { id: "pequena", label: "Petite Entreprise" },
+      { id: "empresa", label: "Moyenne / Grande Entreprise" },
+      { id: "organizacao", label: "Organisation / Secteur Public" },
+    ],
+    assets: [
+      { id: "ideia", label: "Juste une Idée" },
+      { id: "prototipo", label: "Prototype ou Ébauche" },
+      { id: "existente", label: "Système en Opération" },
+      { id: "infraestrutura", label: "Infrastructure Physique / Réseaux" },
+      { id: "dados", label: "Base de Données Accumulée" },
+    ],
+  },
+  cases: {
+    badge: "Cases & Applications Réelles",
+    title: "Technologie appliquée aux vrais problèmes.",
+    subtitle: "Découvrez comment nos équipes connectent infrastructure, code et intelligence pour résoudre des défis concrets du marché.",
+    problemLabel: "Problème:", solutionLabel: "Solution:", resultLabel: "Résultat:", techLabel: "Technologies Utilisées:",
+    items: [
+      { title: "Restructuration et Certification d'Infrastructure Réseau Industrielle", client: "Secteur Industriel & Métallurgique", problema: "Unité de fabrication avec instabilité constante dans la communication entre atelier et bureaux, câblage hérité non identifié et vulnérabilités dans le réseau interne.", solucao: "Projet complet de câblage structuré Cat6A, backbone en fibre optique, ségrégation de réseaux VLANs pour machines et certification technique Fluke.", resultado: "Connectivité stable continue, élimination des goulots d'étranglement dans la transmission de données industrielles et rapport technique homologué." },
+      { title: "Plateforme de Gestion avec Agent d'Intelligence Prédictive", client: "Opération de Logistique & Transport", problema: "Difficulté dans la consolidation manuelle des tickets de support technique, routage de flotte inefficace et délai de réponse des équipes.", solucao: "Développement d'un portail SaaS intégré avec agent conversationnel privé entraîné sur des données d'entreprise pour aider conducteurs et expédition.", resultado: "Optimisation du temps de réponse opérationnel, automatisation des requêtes courantes et centralisation des tickets en temps réel." },
+    ]
+  },
+  building: {
+    badge: "Développement Continu",
+    title: "L'avenir de Nortech se construit maintenant.",
+    subtitle: "Nous élargissons notre écosystème avec transparence. Suivez la maturité de nos fronts technologiques.",
+    stages: ["Idée", "Recherche", "Prototype", "MVP", "Pilote", "En opération"],
+    items: [
+      { name: "Réseaux & Support NOC/SOC 24/7", category: "Nortech Network", stage: "En opération", description: "Projets d'infrastructure, câblage structuré, serveurs et gestion proactive des environnements IT." },
+      { name: "Ingénierie Logicielle SaaS", category: "Nortech Software", stage: "En opération", description: "Développement de portails d'entreprise, microservices et intégration d'applications héritées." },
+      { name: "Agents Conversationnels & RAG", category: "Nortech AI", stage: "Pilote", description: "Modèles conversationnels entraînés sur des documents privés pour support et consultation de données internes." },
+      { name: "Jumeaux Numériques Industriels", category: "Industry 4.0", stage: "MVP", description: "Modélisation virtuelle de lignes d'assemblage pour simulation prédictive de maintenance des machines." },
+      { name: "Télémétrie & Capteurs IoT Ruraux", category: "AgroTech", stage: "Prototype", description: "Modules de lecture de sol et prévision météorologique pour gestion des cultures en zones éloignées." },
+      { name: "Gestion de l'Éclairage et du Trafic Urbain", category: "Smart Cities", stage: "Recherche", description: "Étude de télégestion prédictive pour municipalités et centres de commandement unifiés." },
+    ]
+  },
+  investment: {
+    badge: "Thèse de Valeur & Affaires",
+    title: "Pourquoi les entreprises et les investisseurs choisissent Nortech.",
+    subtitle: "Nous combinons ingénierie disciplinée avec flexibilité d'écosystème pour livrer des solutions à fort impact avec une efficacité financière maximale.",
+    pillars: [
+      { title: "Time-to-Market Accéléré", desc: "Utilisation de modules et composants pré-structurés de nos 17 écosystèmes, réduisant le temps de développement jusqu'à 50%." },
+      { title: "Efficacité du Capital", desc: "Structure à la demande qui élimine les coûts fixes excessifs avec des embauches ponctuelles, optimisant l'allocation des investissements." },
+      { title: "Évolutivité Modulaire", desc: "Architecture conçue pour croître continuellement: commencez avec un MVP ou module réseau et étendez vers IA, Cloud et Cyber Security selon la demande." },
+      { title: "Gouvernance & Propriété", desc: "Code de haute qualité, conformité stricte avec LGPD et documentation technique complète livrée au client." },
+    ]
+  },
+  impact: {
+    badge: "Modèle de Succès Opérationnel",
+    title: "Ingénierie qui livre des résultats prévisibles.",
+    subtitle: "Nous avons développé une structure robuste de gouvernance technique pour assurer ponctualité, qualité du code et résilience opérationnelle.",
+    factors: [
+      { title: "Service Multidisciplinaire Unifié", desc: "Votre entreprise dialogue avec un seul leadership technique capable d'intégrer génie logiciel, infrastructure réseau, cloud et IA sans externalisation fragmentée." },
+      { title: "Soutien Continu NOC 24/7", desc: "Garantie d'opération avec support technique dédié, surveillance préventive de disponibilité et plan de contingence pour infrastructures critiques." },
+      { title: "Origine Régionale avec Ambition Nationale", desc: "Née au Maranhão avec siège à São Luís, Nortech combine des coûts très compétitifs avec une capacité de service de standard national." },
+    ]
+  },
+  investors: {
+    badge: "Opportunités & Expansion",
+    title: "Grandissez et investissez avec Nortech.",
+    subtitle: "Nous structurons des modèles d'engagement transparents pour les entreprises, fonds d'investissement et partenaires technologiques.",
+    tracks: [
+      { type: "Pour Clients Entreprise", action: "Squads Dédiées & Projets Turnkey", description: "Recrutement d'équipes spécialisées et projets complets sur mesure avec garantie SLA et soutien continu.", cta: "Demander une Proposition Executive", href: "/contatos?tipo=corporativo" },
+      { type: "Pour Investisseurs & Fonds", action: "Co-Investissement & Expansion Hub", description: "Espace pour investisseurs providentiels, fonds VC et partenaires stratégiques pour participer à l'expansion des écosystèmes Nortech.", cta: "Parler au Leadership Exécutif", href: "/contatos?tipo=investidor" },
+      { type: "Pour Startups & Intégrateurs", action: "Accélération & Co-Développement", description: "Connexion de produits et solutions tiers à l'architecture distribuée et catalogue clients de Nortech.", cta: "Découvrir le Programme de Partenariat", href: "/contatos?tipo=parceria" },
+    ]
+  },
+  brasil: {
+    badge: "Origine & Portée Nationale",
+    title: "Du Maranhão au Brésil.",
+    subtitle: "Nortech est née au Maranhão avec une vision nationale: construire des solutions, connecter des talents et participer à l'évolution technologique des entreprises et organisations à travers différentes régions du pays.",
+    locationTitle: "São Luís — Maranhão",
+    locationDesc: "Notre siège d'ingénierie et d'opérations est basé à São Luís, servant les demandes régionales en personne et offrant service et projets à distance/hybride pour tout le territoire national.",
+    expansionLabel: "Trajectoire d'Expansion",
+    step1Title: "São Luís — MA",
+    step1Sub: "Siège Opérationnel & Ingénierie",
+    step2Title: "Maranhão",
+    step2Sub: "Hub d'Innovation Régional",
+    step3Title: "Brésil",
+    step3Sub: "Service & Partenariats Nationaux",
+  },
+  careers: {
+    badge: "Rejoignez l'Équipe",
+    title: "Construisez la prochaine phase de Nortech avec nous.",
+    subtitle: "Nous recherchons des professionnels et partenaires passionnés par l'ingénierie, les produits haute disponibilité et les solutions réelles.",
+    cta: "Je veux participer",
+    tracks: ["Développeur / Ingénieur", "Designer / UX & UI", "Spécialiste Réseau / IT", "Consultant Technologique", "Chercheur & R&D", "Entrepreneur en Résidence", "Partenaire Commercial"]
+  },
+  trust: {
+    badge: "Trust Center & Responsabilité",
+    title: "La sécurité et la responsabilité font partie du produit.",
+    subtitle: "Nous développons et maintenons des systèmes en priorisant l'intégrité, la confidentialité des données et la conformité réglementaire.",
+    privacyPolicy: "Politique de Confidentialité",
+    termsOfUse: "Conditions d'Utilisation",
+    dpoContact: "Parler au Délégué à la Protection des Données (DPO)",
+    pillars: [
+      { title: "Conformité RGPD/LGPD", desc: "Traitement responsable des données personnelles avec directives claires de confidentialité et de consentement." },
+      { title: "Sécurité de l'Information", desc: "Chiffrement en transit et au repos, politiques strictes de contrôle d'accès et routines défensives." },
+      { title: "Sauvegarde & Continuité", desc: "Routines de sauvegarde automatisées et plans de contingence technique opérationnelle." },
+      { title: "Gouvernance & Conditions", desc: "Transparence dans les contrats, niveaux de service (SLA) bien définis et politiques d'utilisation accessibles." },
+    ]
+  },
+  cta: {
+    title: "Vous avez un problème, une idée ou un projet?",
+    subtitle: "Comprenons ce dont vous avez besoin et trouvons le meilleur chemin technologique.",
+    btn1: "Parler à Nortech",
+    btn2: "J'ai une idée",
+    btn3: "Je veux être partenaire",
+  },
+  footer: {
+    description: "Plateforme technologique enterprise modulaire. Génie logiciel, intelligence artificielle, infrastructure réseau, cyber security et transition numérique pour entreprises haute performance.",
+    location: "São Luís — MA | Service National",
+    noc: "Central NOC 24/7: 0800 591 0420",
+    copyright: "Tous droits réservés.",
+  },
+};

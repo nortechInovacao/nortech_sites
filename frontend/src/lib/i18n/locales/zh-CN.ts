@@ -1,0 +1,206 @@
+import type { Translations } from './pt-BR';
+
+export const zhCN: Translations = {
+  header: {
+    nav: { home: "首页", about: "关于", services: "服务", ecosystems: "生态系统", ecosystemsBadge: "17", ecosystemsSubtitle: "Nortech 业务单位 & 生态系统", ecosystemsCatalog: "查看完整目录 →", network: "Nortech 网络", plans: "方案", contact: "联系", clientArea: "客户区", openMenu: "打开菜单" },
+    mobile: { home: "首页", about: "关于Nortech", services: "服务", ecosystems: "查看全部17个生态系统", network: "Nortech 网络（基础设施 & 支持）", plans: "企业方案", blog: "博客 & 新闻", careers: "职业", contact: "联系我们", clientPortal: "进入客户区 / 门户" },
+  },
+  hero: {
+    badge: "Nortech Inovação · 圣路易斯, MA & 全国服务",
+    headline1: "技术将真实问题",
+    headline2: "转化为解决方案。",
+    subtitle: "Nortech Inovação 连接软件、人工智能、基础设施、数据、安全及其他专业领域，为企业、企业家和组织开发技术解决方案。",
+    btnKnow: "了解 Nortech",
+    btnContact: "联系 Nortech",
+    stat1Label: "连接的专业领域",
+    stat2Label: "定制项目",
+    stat3Value: "关键SLA",
+    stat3Label: "支持 & NOC 24/7",
+    stat4Value: "巴西",
+    stat4Label: "MA起源 & 全国视野",
+  },
+  about: {
+    badge: "机构愿景",
+    title: "Nortech 是什么？",
+    p1: "Nortech 是一家汇聚不同专业领域的科技创新公司，致力于创建、实施和发展数字解决方案。",
+    p2: "我们不局限于单一领域，而是构建一个生态系统，让软件、人工智能、数据、基础设施、安全、设计等多种能力能够在同一项目中协同工作。",
+    highlight1: "我们不仅仅是一家软件公司。",
+    highlight2: "我们是一个连接人、知识和解决方案的技术结构。",
+    card1Title: "软件工程",
+    card1Desc: "开发健壮的系统、门户、API 和微服务。",
+    card2Title: "智能 & 数据",
+    card2Desc: "预测模型、对话代理和数据工程。",
+    card3Title: "基础设施 & 网络",
+    card3Desc: "结构化布线、服务器、IP电话和NOC支持。",
+    card4Title: "安全 & 治理",
+    card4Desc: "网络保护、渗透测试、LGPD合规和业务连续性。",
+  },
+  audience: {
+    badge: "多行业运营",
+    title: "适合不同时刻和需求的技术。",
+    subtitle: "我们根据每个运营的成熟度和规模构建团队和解决方案。",
+    items: [
+      { title: "企业", badge: "企业级", description: "集成系统、流程自动化、弹性基础设施、数据管理、人工智能和网络安全。" },
+      { title: "初创企业", badge: "创新 & 规模", description: "快速MVP开发、可扩展数字产品架构、转化导向的UX/UI和增长支持。" },
+      { title: "创业者", badge: "新想法", description: "想法验证、功能原型构建、定制管理工具和技术咨询。" },
+      { title: "专业人士和自由职业者", badge: "直接解决方案", description: "高性能Web门户、服务系统、例行自动化和个性化数字解决方案。" },
+      { title: "组织机构", badge: "公共部门和第三方", description: "社会影响技术、WCAG数字无障碍、开放数据基础设施和城市创新项目。" },
+    ]
+  },
+  ecosystems: { badge: "专业领域生态系统", title: "一个专业领域的生态系统。", subtitle: "Nortech 汇集了不同的技术单位，可以在单个项目中独立或完全集成地运作。", learnMore: "了解专业领域 →" },
+  synergy: {
+    badge: "专业领域集成",
+    title: "一个解决方案可能涉及多个专业领域。",
+    subtitle: "您不需要单独雇用或管理每个领域。Nortech 组织和协调解决您挑战所需的精确专业组合。",
+    exampleLabel: "实际示例",
+    exampleTitle: "开发智能企业平台",
+    coordination: "Nortech 统一协调",
+    footerTitle: "您的公司只需处理一个联系点和一个技术领导。",
+    footerSub: "我们消除不同软件、基础设施和安全供应商之间的沟通噪音。",
+    footerCta: "构建您的项目蓝图",
+    steps: [
+      { title: "设计工作室", desc: "体验映射、用户研究和平台设计系统创建。" },
+      { title: "软件", desc: "Web/移动架构工程、强大API和微服务创建。" },
+      { title: "AI", desc: "预测智能集成、工作流自动化和数据代理。" },
+      { title: "云计算", desc: "高可用性环境与自动扩展能力的编排。" },
+      { title: "网络安全", desc: "数据防护、渗透测试、零信任管理和LGPD审计。" },
+      { title: "数据分析", desc: "通过预测BI实时监控业务KPI。" },
+    ]
+  },
+  wizard: {
+    badge: "诊断工具",
+    title: "构建您的解决方案",
+    subtitle: "选择您的运营场景，发现针对您项目的建议领域组合。",
+    step1Label: "1. 您想做什么？",
+    step2Label: "2. 运营规模有多大？",
+    step3Label: "3. 您已经拥有什么？",
+    resultLabel: "分析结果",
+    resultTitle: "您项目可能涉及的Nortech领域",
+    resultNote: "此诊断是我们了解您的技术和业务背景的起点。",
+    resultCta: "申请技术提案",
+    actions: [
+      { id: "criar", label: "创建", desc: "新系统、门户或应用程序" },
+      { id: "melhorar", label: "改进", desc: "现有系统的重构和演进" },
+      { id: "automatizar", label: "自动化", desc: "手动流程和操作机器人" },
+      { id: "proteger", label: "保护", desc: "数据安全和LGPD合规" },
+      { id: "analisar", label: "分析", desc: "数据智能和仪表板" },
+      { id: "lançar", label: "发布", desc: "将新产品或MVP推向市场" },
+    ],
+    sizes: [
+      { id: "autonomo", label: "专业人士 / 自由职业者" },
+      { id: "pequena", label: "小型企业" },
+      { id: "empresa", label: "中型 / 大型企业" },
+      { id: "organizacao", label: "组织 / 公共部门" },
+    ],
+    assets: [
+      { id: "ideia", label: "只有一个想法" },
+      { id: "prototipo", label: "原型或草稿" },
+      { id: "existente", label: "运营中的系统" },
+      { id: "infraestrutura", label: "物理基础设施 / 网络" },
+      { id: "dados", label: "积累的数据库" },
+    ],
+  },
+  cases: {
+    badge: "案例 & 实际应用",
+    title: "应用于真实问题的技术。",
+    subtitle: "了解我们的团队如何连接基础设施、代码和智能来解决市场具体挑战。",
+    problemLabel: "问题：", solutionLabel: "解决方案：", resultLabel: "结果：", techLabel: "使用技术：",
+    items: [
+      { title: "工业网络基础设施重构和认证", client: "工业 & 冶金行业", problema: "工厂单元车间与办公室之间通信不断不稳定，遗留布线未识别，内部网络存在安全漏洞。", solucao: "完整Cat6A结构化布线项目、光纤主干网、机器VLAN网络分割和Fluke技术认证。", resultado: "持续稳定连接，消除工业数据传输瓶颈，并获得认证技术报告。" },
+      { title: "带预测智能代理的管理平台", client: "物流 & 运输运营", problema: "手动合并技术支持工单困难、车队路由效率低下、团队响应时间慢。", solucao: "开发集成SaaS门户，带有经企业数据训练的私人对话代理，协助驾驶员和发货部门。", resultado: "操作响应时间优化，例行查询自动化，实时工单集中化。" },
+    ]
+  },
+  building: {
+    badge: "持续开发",
+    title: "Nortech 的未来正在建设中。",
+    subtitle: "我们以透明方式扩展生态系统。追踪我们技术前沿的成熟度。",
+    stages: ["想法", "研究", "原型", "MVP", "试点", "运营中"],
+    items: [
+      { name: "网络 & NOC/SOC 支持 24/7", category: "Nortech Network", stage: "运营中", description: "基础设施项目、结构化布线、服务器和主动IT环境管理。" },
+      { name: "SaaS 软件工程", category: "Nortech Software", stage: "运营中", description: "企业门户、微服务开发和遗留应用集成。" },
+      { name: "对话代理 & RAG", category: "Nortech AI", stage: "试点", description: "在私有文档上训练的对话模型，用于内部数据支持和查询。" },
+      { name: "工业数字孪生", category: "Industry 4.0", stage: "MVP", description: "装配线虚拟建模，用于机器维护预测仿真。" },
+      { name: "农村IoT遥测 & 传感器", category: "AgroTech", stage: "原型", description: "土壤读取模块和天气预报，用于偏远地区农作物管理。" },
+      { name: "城市照明和交通管理", category: "Smart Cities", stage: "研究", description: "为市政当局和统一指挥中心研究预测性远程管理。" },
+    ]
+  },
+  investment: {
+    badge: "价值论证 & 业务",
+    title: "为什么企业和投资者选择Nortech。",
+    subtitle: "我们将有纪律的工程与生态系统灵活性相结合，以最大财务效率提供高影响力解决方案。",
+    pillars: [
+      { title: "加速上市时间", desc: "利用我们17个生态系统的预结构化模块和组件，将开发时间缩短高达50%。" },
+      { title: "资本效率", desc: "按需结构消除过度固定成本和一次性招聘，优化投资分配。" },
+      { title: "模块化可扩展性", desc: "持续增长设计架构：从MVP或网络模块开始，按需扩展到AI、云计算和网络安全。" },
+      { title: "治理 & 所有权", desc: "高质量代码、严格的LGPD合规和向客户交付完整的技术文档。" },
+    ]
+  },
+  impact: {
+    badge: "运营成功模型",
+    title: "交付可预测结果的工程。",
+    subtitle: "我们开发了强大的技术治理结构，以确保及时性、代码质量和运营弹性。",
+    factors: [
+      { title: "统一多学科服务", desc: "您的公司与单一技术领导沟通，能够整合软件工程、网络基础设施、云计算和AI，无需分散外包。" },
+      { title: "持续NOC 24/7支持", desc: "通过专用技术支持、预防性可用性监控和关键基础设施应急计划保证运营。" },
+      { title: "区域起源与全国抱负", desc: "在马拉尼昂州诞生，总部位于圣路易斯，Nortech将高度竞争性的成本与全国标准服务能力相结合。" },
+    ]
+  },
+  investors: {
+    badge: "机遇 & 扩张",
+    title: "与Nortech共同成长和投资。",
+    subtitle: "我们为企业、投资基金和技术合作伙伴构建透明的参与模式。",
+    tracks: [
+      { type: "企业客户", action: "专属团队 & 交钥匙项目", description: "雇用专业团队，提供完整定制项目，具有SLA保证和持续支持。", cta: "申请执行提案", href: "/contatos?tipo=corporativo" },
+      { type: "投资者 & 基金", action: "联合投资 & 扩张中心", description: "天使投资者、风险资本基金和战略合作伙伴参与Nortech生态系统扩张的空间。", cta: "与执行领导交谈", href: "/contatos?tipo=investidor" },
+      { type: "初创企业 & 集成商", action: "加速 & 联合开发", description: "将第三方产品和解决方案连接到Nortech的分布式架构和客户目录。", cta: "了解合作项目", href: "/contatos?tipo=parceria" },
+    ]
+  },
+  brasil: {
+    badge: "起源 & 全国覆盖",
+    title: "从马拉尼昂到巴西。",
+    subtitle: "Nortech 诞生于马拉尼昂，拥有全国视野：构建解决方案，连接人才，参与全国不同地区企业和组织的技术演进。",
+    locationTitle: "圣路易斯 — 马拉尼昂",
+    locationDesc: "我们的工程和运营总部位于圣路易斯，在当地服务区域需求，并为全国各地提供远程/混合服务和项目。",
+    expansionLabel: "扩张轨迹",
+    step1Title: "圣路易斯 — MA",
+    step1Sub: "运营总部 & 工程",
+    step2Title: "马拉尼昂",
+    step2Sub: "区域创新中心",
+    step3Title: "巴西",
+    step3Sub: "服务 & 全国合作伙伴",
+  },
+  careers: {
+    badge: "加入团队",
+    title: "与我们共同构建Nortech的下一阶段。",
+    subtitle: "我们寻找对工程、高可用性产品和真实解决方案充满热情的专业人士和合作伙伴。",
+    cta: "我想参与",
+    tracks: ["开发者 / 工程师", "设计师 / UX & UI", "网络 / IT 专家", "技术顾问", "研究员 & R&D", "驻场创业者", "商业合作伙伴"]
+  },
+  trust: {
+    badge: "信任中心 & 责任",
+    title: "安全和责任是产品的一部分。",
+    subtitle: "我们优先考虑完整性、数据隐私和监管合规来开发和维护系统。",
+    privacyPolicy: "隐私政策",
+    termsOfUse: "使用条款",
+    dpoContact: "联系数据保护官（DPO）",
+    pillars: [
+      { title: "LGPD合规", desc: "负责任地处理个人数据，制定明确的隐私和同意指南。" },
+      { title: "信息安全", desc: "传输和静态加密、严格的访问控制策略和防御性例程。" },
+      { title: "备份 & 持续性", desc: "自动化备份例程和操作技术应急计划。" },
+      { title: "治理 & 条款", desc: "合同透明度、明确定义的服务级别（SLA）和可访问的使用政策。" },
+    ]
+  },
+  cta: {
+    title: "有问题、想法或项目吗？",
+    subtitle: "让我们了解您的需求，找到最佳技术路径。",
+    btn1: "联系Nortech",
+    btn2: "我有一个想法",
+    btn3: "我想成为合作伙伴",
+  },
+  footer: {
+    description: "模块化企业技术平台。软件工程、人工智能、网络基础设施、网络安全和高性能企业数字转型。",
+    location: "圣路易斯 — MA | 全国服务",
+    noc: "NOC 中心 24/7: 0800 591 0420",
+    copyright: "版权所有。",
+  },
+};
