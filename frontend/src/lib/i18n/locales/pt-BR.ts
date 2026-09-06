@@ -341,7 +341,7 @@ export const ptBR = {
 
 export type Translations = {
   header: {
-    nav: typeof ptBR.header.nav & { portfolio?: string };
+    nav: Omit<typeof ptBR.header.nav, 'portfolio'> & { portfolio?: string };
     mobile: typeof ptBR.header.mobile;
   };
   hero: typeof ptBR.hero;
