@@ -4,6 +4,7 @@ import { motion, useScroll } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
 import { Shield, Leaf, Code2, Globe, Activity, Radio } from "lucide-react";
 import Image from "next/image";
+import { useTranslation } from "@/lib/i18n";
 
 const metrics = [
   { 
@@ -132,6 +133,7 @@ const RadarBackground = () => {
 };
 
 export default function CommandCenter() {
+  const { t } = useTranslation();
   const containerRef = useRef<HTMLElement>(null);
   useScroll({
     target: containerRef,

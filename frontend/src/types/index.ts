@@ -86,6 +86,7 @@ export interface PortfolioProject {
   results: string[];
   image: string;
   tags: string[];
+  link?: string;
 }
 
 export interface DashboardMetric {

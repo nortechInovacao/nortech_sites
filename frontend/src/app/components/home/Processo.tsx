@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Search, Compass, Cpu, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { METHODOLOGY_STEPS } from "@/data/institutional";
+import { useTranslation } from "@/lib/i18n";
 
 const iconMap: Record<string, React.ElementType> = {
   "01": Search,
@@ -13,6 +14,7 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export default function Processo() {
+  const { t } = useTranslation();
   return (
     <section id="processo" className="py-20 md:py-24 px-4 sm:px-6 bg-slate-50 dark:bg-slate-900/50 border-t border-b border-slate-200 dark:border-slate-800">
       <div className="max-w-[1280px] mx-auto space-y-12">

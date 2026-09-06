@@ -61,6 +61,13 @@ const Header = () => {
             {t.header.nav.services}
           </Link>
 
+          <Link
+            href="/portfolios"
+            className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:text-cyan transition-colors"
+          >
+            {t.header.nav.portfolio || "Portfólio"}
+          </Link>
+
           {/* Ecosystems Mega Menu Dropdown */}
           <div
             className="relative"
@@ -181,6 +188,7 @@ const Header = () => {
                 { name: t.header.mobile.home, href: "/" },
                 { name: t.header.mobile.about, href: "/sobre" },
                 { name: t.header.mobile.services, href: "/servicos" },
+                { name: t.header.nav?.portfolio || "Portfólio", href: "/portfolios" },
                 { name: t.header.mobile.ecosystems, href: "/ecossistemas" },
                 { name: t.header.mobile.network, href: "/nortech-network" },
                 { name: t.header.mobile.plans, href: "/plans" },

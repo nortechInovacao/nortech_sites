@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, ArrowRight, Sparkles, Filter } from "lucide-react";
+import { ArrowRight, CheckCircle2, Filter } from "lucide-react";
 import Link from "next/link";
+import { useTranslation } from "@/lib/i18n";
 
 interface Option {
   id: string;
@@ -12,7 +12,7 @@ interface Option {
   description: string;
 }
 
-const SOLUTIONS_OPTIONS: Option[] = [
+const PT_OPTIONS: Option[] = [
   {
     id: "sistema",
     label: "Preciso criar um sistema",
@@ -69,35 +69,103 @@ const SOLUTIONS_OPTIONS: Option[] = [
   }
 ];
 
+const EN_OPTIONS: Option[] = [
+  {
+    id: "sistema",
+    label: "I need to build a system",
+    recommendedEcosystems: ["Nortech Software", "Nortech Design Studio", "Nortech Cloud"],
+    description: "Custom software engineering for web portals, SaaS applications, internal systems and mobile apps."
+  },
+  {
+    id: "automação",
+    label: "I want to automate a process",
+    recommendedEcosystems: ["Nortech AI", "Nortech Software", "Nortech Industry 4.0"],
+    description: "Operational workflow mapping and automation, reduction of manual tasks and system integration."
+  },
+  {
+    id: "ia",
+    label: "I want to use artificial intelligence",
+    recommendedEcosystems: ["Nortech AI", "Nortech Data Analytics", "Nortech Labs"],
+    description: "Private conversational agents, predictive models, corporate RAG and LLM integration into processes."
+  },
+  {
+    id: "infraestrutura",
+    label: "I need to improve my infrastructure",
+    recommendedEcosystems: ["Nortech Network", "Nortech Cloud", "Nortech Cyber Security"],
+    description: "Structured cabling, servers, corporate Wi-Fi networks, virtualization, 24/7 NOC support and IP telephony."
+  },
+  {
+    id: "segurança",
+    label: "I want to protect my data",
+    recommendedEcosystems: ["Nortech Cyber Security", "Nortech Network", "Trust Center"],
+    description: "Security audits, vulnerability pentests, LGPD governance and SOC defensive monitoring."
+  },
+  {
+    id: "dados",
+    label: "I need to analyze my data",
+    recommendedEcosystems: ["Nortech Data Analytics", "Nortech AI", "Nortech Cloud"],
+    description: "Data Lake construction, real-time ETL pipelines and executive dashboards for decision-making."
+  },
+  {
+    id: "produto",
+    label: "I want to create a digital product",
+    recommendedEcosystems: ["Nortech Software", "Nortech Design Studio", "Nortech Innovation Hub"],
+    description: "UX/UI design, agile prototyping, scalable architecture and full digital product development."
+  },
+  {
+    id: "ideia",
+    label: "I have an idea and don't know where to start",
+    recommendedEcosystems: ["Nortech Labs", "Nortech Design Studio", "Nortech Academy"],
+    description: "Initial technical feasibility diagnosis, prototype creation and technology roadmap structuring."
+  },
+  {
+    id: "outro",
+    label: "I need another solution",
+    recommendedEcosystems: ["Nortech Network", "Multidisciplinary Support"],
+    description: "Our technical team reviews your company's specific demand and builds the exact combination of specialties needed."
+  }
+];
+
 export default function SolutionFinder() {
+  const { language } = useTranslation();
   const [selectedId, setSelectedId] = useState<string>("sistema");
 
-  const activeOption = SOLUTIONS_OPTIONS.find(opt => opt.id === selectedId) || SOLUTIONS_OPTIONS[0];
+  const isPortuguese = language.startsWith("pt");
+  const SOLUTIONS_OPTIONS = isPortuguese ? PT_OPTIONS : EN_OPTIONS;
+  const activeOption = SOLUTIONS_OPTIONS.find((opt) => opt.id === selectedId) || SOLUTIONS_OPTIONS[0];
+
+  const heading = isPortuguese ? "O que você precisa resolver?" : "What do you need to solve?";
+  const subtitle = isPortuguese
+    ? "Conte o que está tentando construir ou melhorar. A Nortech ajuda a identificar quais áreas podem fazer parte da solução."
+    : "Tell us what you are trying to build or improve. Nortech helps identify which areas can be part of the solution.";
+  const chip = isPortuguese ? "Diagnóstico Interativo" : "Interactive Diagnosis";
+  const architecture = isPortuguese ? "Recomendação de Arquitetura" : "Architecture Recommendation";
+  const involved = isPortuguese ? "Especialidades Nortech Envolvidas:" : "Nortech Specialties Involved:";
+  const question = isPortuguese
+    ? "Quer entender os prazos, formatos e como estruturar esse projeto com a Nortech?"
+    : "Want to understand timelines, formats and how to structure this project with Nortech?";
+  const cta = isPortuguese ? "Conversar sobre este diagnóstico" : "Talk about this diagnosis";
 
   return (
     <section id="diagnostico" className="py-20 bg-slate-950 text-white border-b border-slate-800/80">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        {/* Header */}
+
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan/10 border border-cyan/20 text-cyan text-xs font-bold uppercase tracking-wider">
             <Filter className="w-3.5 h-3.5" />
-            <span>Diagnóstico Interativo</span>
+            <span>{chip}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            O que você precisa resolver?
+            {heading}
           </h2>
 
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Conte o que está tentando construir ou melhorar. A Nortech ajuda a identificar quais áreas podem fazer parte da solução.
+            {subtitle}
           </p>
         </div>
 
-        {/* Diagnostic Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Options List */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
             {SOLUTIONS_OPTIONS.map((option) => {
               const isSelected = option.id === selectedId;
@@ -123,13 +191,12 @@ export default function SolutionFinder() {
             })}
           </div>
 
-          {/* Diagnostic Result Box */}
           <div className="lg:col-span-6 sticky top-24">
             <div className="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 space-y-6">
-              
+
               <div className="space-y-2 border-b border-slate-800 pb-4">
                 <span className="text-xs font-bold text-cyan uppercase tracking-wider">
-                  Recomendação de Arquitetura
+                  {architecture}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-white">
                   {activeOption.label}
@@ -141,7 +208,7 @@ export default function SolutionFinder() {
 
               <div className="space-y-3">
                 <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                  Especialidades Nortech Envolvidas:
+                  {involved}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {activeOption.recommendedEcosystems.map((eco) => (
@@ -158,14 +225,14 @@ export default function SolutionFinder() {
 
               <div className="pt-4 border-t border-slate-800 space-y-4">
                 <p className="text-xs text-slate-400">
-                  Quer entender os prazos, formatos e como estruturar esse projeto com a Nortech?
+                  {question}
                 </p>
 
                 <Link
                   href={`/contatos?solucao=${encodeURIComponent(activeOption.id)}`}
                   className="w-full py-3.5 px-6 rounded-xl bg-cyan hover:bg-cyan/90 text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(0,219,255,0.2)]"
                 >
-                  <span>Conversar sobre este diagnóstico</span>
+                  <span>{cta}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

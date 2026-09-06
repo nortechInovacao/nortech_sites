@@ -3,8 +3,10 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Headset, ShieldCheck, Clock, PhoneCall } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
 
 export default function CTA() {
+  const { t } = useTranslation();
   return (
     <section className="py-20 md:py-24 px-4 sm:px-6 bg-slate-900 text-white relative overflow-hidden">
       <div className="max-w-[1280px] mx-auto text-center relative z-10 space-y-8">

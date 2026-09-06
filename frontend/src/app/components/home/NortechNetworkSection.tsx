@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Network, Users, ArrowRight, Code, Shield, Cpu, Lightbulb } from "lucide-react";
 import Link from "next/link";
+import { useTranslation } from "@/lib/i18n";
 
 const NETWORK_PILLARS = [
   { label: "Desenvolvedores & Engenheiros", desc: "Talentos em software, cloud e dados." },
@@ -14,6 +15,7 @@ const NETWORK_PILLARS = [
 ];
 
 export default function NortechNetworkSection() {
+  const { t } = useTranslation();
   return (
     <section id="network-section" className="py-20 bg-slate-950 text-white border-b border-slate-800/80">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">

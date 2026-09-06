@@ -16,17 +16,16 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
-    "baseUrl": ".",
     "paths": {
       "@/components/*": [
-        "src/app/components/*"
-      ], // Mapeando componentes UI do app para o diretório correto
+        "./src/app/components/*"
+      ],
       "@/*": [
-        "src/*"
-      ], // Mapeando o alias '@' para a pasta src
+        "./src/*"
+      ],
       "@types/*": [
-        "src/@types/*"
-      ] // Mapeando o alias '@types' para a pasta src/@types
+        "./src/@types/*"
+      ]
     },
     "typeRoots": [
       "./node_modules/@types",

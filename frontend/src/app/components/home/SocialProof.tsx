@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { FiStar } from "react-icons/fi";
+import { useTranslation } from "@/lib/i18n";
 
 const testimonials = [
   {
@@ -25,6 +26,7 @@ const testimonials = [
 ];
 
 export default function SocialProof() {
+  const { t } = useTranslation();
   return (
     <section className="max-w-6xl mx-auto py-24 px-6 bg-background">
       <motion.div

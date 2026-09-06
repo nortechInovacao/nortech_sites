@@ -5,6 +5,7 @@ export const ptBR = {
       home: "Início",
       about: "Sobre",
       services: "Serviços",
+      portfolio: "Portfólio",
       ecosystems: "Ecossistemas",
       ecosystemsBadge: "17",
       ecosystemsSubtitle: "Unidades de Negócio & Ecossistemas Nortech",
@@ -305,7 +306,93 @@ export const ptBR = {
     location: "São Luís — MA | Atendimento Nacional",
     noc: "Central NOC 24/7: 0800 591 0420",
     copyright: "Todos os direitos reservados.",
+    qualitySealTitle: "Selo de Qualidade",
+    qualitySealSub: "Garantia & Padrão Nortech",
+    flukeCert: "Certificação Fluke Networks",
+    lgpdAudited: "LGPD Auditado",
+    sections: {
+      nortech: "Nortech",
+      solutions: "Soluções",
+      institutional: "Institucional",
+    },
+    nav: {
+      about: "Sobre",
+      ecosystems: "Ecossistemas",
+      projectsCases: "Projetos & Cases",
+      insightsArticles: "Insights & Artigos",
+      academy: "Academy",
+      network: "Network",
+      careers: "Carreiras",
+      software: "Software",
+      ai: "Inteligência Artificial",
+      cloud: "Cloud",
+      cyberSecurity: "Cyber Security",
+      dataAnalytics: "Data Analytics",
+      designStudio: "Design Studio",
+      infraNetworks: "Infraestrutura & Redes",
+      privacyPolicy: "Política de Privacidade",
+      termsOfUse: "Termos de Uso",
+      lgpdCompliance: "Conformidade LGPD",
+      securityTrust: "Segurança & Trust Center",
+      contact: "Contato",
+    }
   },
 };
 
-export type Translations = typeof ptBR;
+export type Translations = {
+  header: {
+    nav: typeof ptBR.header.nav & { portfolio?: string };
+    mobile: typeof ptBR.header.mobile;
+  };
+  hero: typeof ptBR.hero;
+  about: typeof ptBR.about;
+  audience: typeof ptBR.audience;
+  ecosystems: typeof ptBR.ecosystems;
+  synergy: typeof ptBR.synergy;
+  wizard: typeof ptBR.wizard;
+  cases: typeof ptBR.cases;
+  building: typeof ptBR.building;
+  investment: typeof ptBR.investment;
+  impact: typeof ptBR.impact;
+  investors: typeof ptBR.investors;
+  brasil: typeof ptBR.brasil;
+  careers: typeof ptBR.careers;
+  trust: typeof ptBR.trust;
+  cta: typeof ptBR.cta;
+  footer: {
+    description: string;
+    location: string;
+    noc: string;
+    copyright: string;
+    qualitySealTitle?: string;
+    qualitySealSub?: string;
+    flukeCert?: string;
+    lgpdAudited?: string;
+    sections?: {
+      nortech?: string;
+      solutions?: string;
+      institutional?: string;
+    };
+    nav?: {
+      about?: string;
+      ecosystems?: string;
+      projectsCases?: string;
+      insightsArticles?: string;
+      academy?: string;
+      network?: string;
+      careers?: string;
+      software?: string;
+      ai?: string;
+      cloud?: string;
+      cyberSecurity?: string;
+      dataAnalytics?: string;
+      designStudio?: string;
+      infraNetworks?: string;
+      privacyPolicy?: string;
+      termsOfUse?: string;
+      lgpdCompliance?: string;
+      securityTrust?: string;
+      contact?: string;
+    };
+  };
+};

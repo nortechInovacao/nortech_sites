@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { Code2, Cloud, LineChart, Search, Layout, Zap, ArrowRight, type LucideIcon } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
 
 const IconMap: { [key: string]: LucideIcon } = {
   Code2: Code2,
@@ -66,6 +67,8 @@ const services = [
 ];
 
 const Services = () => {
+  const { t } = useTranslation();
+
   const renderIcon = (iconName: string) => {
     const IconComponent = IconMap[iconName] || Layout;
     return <IconComponent className="w-12 h-12 text-cyan-400" />;

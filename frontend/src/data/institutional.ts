@@ -112,32 +112,67 @@ export const METHODOLOGY_STEPS: ProcessStep[] = [
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: 'proj-1',
-    title: 'Modernização de Infraestrutura e Redes Industriais',
-    client: 'Multinacional Metalúrgica',
-    ecosystem: 'Nortech Network & Industry 4.0',
-    category: 'Infraestrutura & Redes',
-    summary: 'Projeto de reestruturação de 1.200 pontos de cabeamento Cat6A, conectividade fibra óptica de 10Gbps e implantação de rede Wi-Fi 6E em 3 galpões de fábrica.',
+    id: 'proj-legacidos',
+    title: 'Legacidos — Museu Digital Interativo',
+    client: 'Nortech Labs & Cultura Digital',
+    ecosystem: 'Nortech Software & Design Studio',
+    category: 'Software & Cultura Digital',
+    summary: 'Museu digital interativo que preserva a memória de objetos comuns do cotidiano que tiveram grande relevância cultural, social ou tecnológica.',
     results: [
-      'Zero paradas de rede durante a migração',
-      'Aumento de 400% na velocidade de comunicação interna',
-      'Laudo de certificação Fluke 100% aprovado'
+      'Preservação de acervo histórico digital',
+      'Navegação interativa 3D/Web de alta performance',
+      'Experiência acessível para todas as idades'
     ],
-    image: '/Nortech Inovação.png',
-    tags: ['Cabeamento Cat6A', 'Fibra Óptica', 'Wi-Fi 6E', 'Fluke Certified']
+    image: '/legacidos.png',
+    link: 'https://legacidos.vercel.app/',
+    tags: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript']
   },
   {
-    id: 'proj-2',
-    title: 'Plataforma SaaS de Gestão com Agente de IA',
-    client: 'Grupo de Logística e Transportes',
-    ecosystem: 'Nortech Software & Nortech AI',
-    category: 'Software & IA',
-    summary: 'Desenvolvimento de portal web e aplicativo móvel com inteligência artificial para roteirização e suporte automatizado aos motoristas.',
+    id: 'proj-borasio',
+    title: 'Borasiô — Mobilidade Urbana para São Luís',
+    client: 'Comunidade & Mobilidade Urbana',
+    ecosystem: 'Nortech Software & Smart Cities',
+    category: 'Aplicativo de Mobilidade',
+    summary: 'Aplicativo de carona mais humano, seguro e acessível, atendendo bairros centrais e zona rural de São Luís com valorização da cultura maranhense.',
     results: [
-      'Redução de 28% no consumo de combustível',
-      'Mais de 45.000 chamados respondidos pelo assistente de IA'
+      'Atendimento abrangente do centro à zona rural',
+      'Maior segurança e acessibilidade para passageiros',
+      'Interface otimizada para conexões rápidas'
     ],
-    image: '/Nortech Inovação.png',
-    tags: ['Next.js', 'AI Agent', 'RAG', 'PostgreSQL']
+    image: '/ora.png',
+    link: 'https://borasio.vercel.app/',
+    tags: ['React', 'Node.js', 'Vite', 'Tailwind CSS']
+  },
+  {
+    id: 'proj-fluxo-saude',
+    title: 'Fluxo Saúde — Gestão de Atendimento & UPAs',
+    client: 'Rede de Saúde Pública & Privada',
+    ecosystem: 'Nortech HealthTech & AI',
+    category: 'Saúde Digital & Gestão Hospitalar',
+    summary: 'Plataforma web para otimização de agendamentos, triagem de pacientes e monitoramento de leitos em tempo real nas Unidades de Saúde.',
+    results: [
+      'Redução no tempo de espera do paciente',
+      'Gestão transparente de leitos em tempo real',
+      'Automação de agendamentos e triagem'
+    ],
+    image: '/Fluxo-saude.png',
+    link: 'https://fluxo-saude-pi.vercel.app/',
+    tags: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS']
+  },
+  {
+    id: 'proj-ensine-slz',
+    title: 'Ensine SLZ — Plataforma Educacional',
+    client: 'Comunidade Escolar de São Luís',
+    ecosystem: 'Nortech Academy & Innovation Hub',
+    category: 'Educação & EdTech',
+    summary: 'Plataforma educacional interativa de apoio ao ensino e aprendizagem, conectando alunos, professores e conteúdos pedagógicos.',
+    results: [
+      'Facilidade de acesso a conteúdos didáticos',
+      'Engajamento interativo entre alunos e professores',
+      'Design responsivo e acessível'
+    ],
+    image: '/Ensine-slz.jpeg',
+    link: 'https://ensine-slz.vercel.app/',
+    tags: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript']
   }
 ];

@@ -1,14 +1,12 @@
-import { Metadata } from 'next';
+"use client";
+
 import Link from 'next/link';
 import { METHODOLOGY_STEPS } from '@/data/institutional';
 import { Building2, Award, ShieldCheck, Users, ArrowRight, CheckCircle2 } from 'lucide-react';
-
-export const metadata: Metadata = {
-  title: 'Sobre a Nortech | Nortech Inovação',
-  description: 'Conheça a história, missão e os 17 ecossistemas de tecnologia da Nortech Inovação.',
-};
+import { useTranslation } from '@/lib/i18n';
 
 export default function SobrePage() {
+  const { t } = useTranslation();
   return (
     <div className="w-full bg-background min-h-screen">
       

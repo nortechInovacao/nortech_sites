@@ -12,6 +12,7 @@ import {
   CheckCircle2
 } from "lucide-react";
 import Link from "next/link";
+import { useTranslation } from "@/lib/i18n";
 
 const corporateServices = [
   {
@@ -65,6 +66,7 @@ const corporateServices = [
 ];
 
 export default function Servicos() {
+  const { t } = useTranslation();
   return (
     <section id="servicos" className="py-20 md:py-24 px-4 sm:px-6 bg-slate-50 dark:bg-slate-900/40">
       <div className="max-w-[1280px] mx-auto space-y-12">

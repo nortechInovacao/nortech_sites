@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { GraduationCap, BookOpen, Award, Users, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useTranslation } from "@/lib/i18n";
 
 const ACADEMY_ITEMS = [
   { title: "Cursos & Bootcamps", desc: "Programas práticos em Engenharia de Software, Cloud e DevOps." },
@@ -14,6 +15,7 @@ const ACADEMY_ITEMS = [
 ];
 
 export default function NortechAcademySection() {
+  const { t } = useTranslation();
   return (
     <section id="academy-section" className="py-20 bg-slate-900/40 text-white border-b border-slate-800/80">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
